@@ -1,0 +1,1359 @@
+@@@ DELETE: src/counter.js
+@@@ DELETE: src/assets/javascript.svg
+@@@ DELETE: src/assets/vite.svg
+@@@ DELETE: src/assets/hero.png
+@@@ DELETE: public/icons.svg
+@@@ FILE: vite.config.js
+import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
+
+// Every HTML page must be listed here so it is built and deployed.
+const page = (file) => fileURLToPath(new URL(file, import.meta.url))
+
+export default defineConfig({
+  devtools: {
+    apply: 'serve',
+  },
+  build: {
+    rollupOptions: {
+      input: {
+        main: page('index.html'),
+        journey: page('journey.html'),
+        ojt: page('ojt.html'),
+        post: page('post.html'),
+        projects: page('projects.html'),
+        about: page('about.html'),
+        contact: page('contact.html'),
+      },
+    },
+  },
+})
+@@@ FILE: public/favicon.svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0d0d1c"/><path d="M44 20a16 16 0 1 0 0 24" fill="none" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="32" r="3.5" fill="#38bdf8"/></svg>
+@@@ FILE: index.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Project: Conquest, Dave's journey as a Computer Science student from 1st year to OJT." />
+    <title>Home | Project: Conquest</title>
+  </head>
+  <body data-page="home">
+    <main id="main" class="container"></main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
+@@@ FILE: journey.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Four chapters, one for each year of my BS Computer Science journey." />
+    <title>The Journey | Project: Conquest</title>
+  </head>
+  <body data-page="journey">
+    <main id="main" class="container"></main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
+@@@ FILE: ojt.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="500 hours of on-the-job training at Helpline Management Corp." />
+    <title>OJT | Project: Conquest</title>
+  </head>
+  <body data-page="ojt">
+    <main id="main" class="container"></main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
+@@@ FILE: post.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A chapter from Dave's Computer Science journey." />
+    <title>Chapter | Project: Conquest</title>
+  </head>
+  <body data-page="post">
+    <main id="main" class="container"></main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
+@@@ FILE: projects.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Projects I built during my studies and OJT." />
+    <title>Projects | Project: Conquest</title>
+  </head>
+  <body data-page="projects">
+    <main id="main" class="container"></main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
+@@@ FILE: about.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="About Dave G. Lagradilla, BS Computer Science student." />
+    <title>About | Project: Conquest</title>
+  </head>
+  <body data-page="about">
+    <main id="main" class="container"></main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
+@@@ FILE: contact.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Get in touch with Dave G. Lagradilla." />
+    <title>Contact | Project: Conquest</title>
+  </head>
+  <body data-page="contact">
+    <main id="main" class="container"></main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
+@@@ DELETE: src/main.js
+@@@ DELETE: src/style.css
+@@@ FILE: src/styles/variables.css
+/* Design tokens: change a color or size here and the whole site updates. */
+:root {
+  --bg: #07070f;
+  --bg-soft: #0d0d1c;
+  --surface: #12122a;
+  --surface-2: #1a1a38;
+  --border: #2a2a55;
+  --text: #e8e8f6;
+  --muted: #9a9ac0;
+  --violet: #8b5cf6;
+  --blue: #38bdf8;
+  --glow: 0 0 24px rgba(139, 92, 246, 0.35);
+
+  --radius: 14px;
+  --maxw: 1100px;
+  --gap: 1.25rem;
+  --header-h: 64px;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+@@@ FILE: src/styles/base.css
+/* Reset, typography and layout helpers shared by every page. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(139, 92, 246, 0.18), transparent), var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+}
+h2 {
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+}
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: min(100% - 2rem, var(--maxw));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--violet);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--violet);
+  border-radius: 999px;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.btn:hover {
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@@@ FILE: src/styles/components.css
+/* Header and navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 7, 15, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+  position: relative;
+}
+.brand {
+  font-family: var(--font-head);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+.brand span {
+  color: var(--violet);
+}
+.brand:hover {
+  text-decoration: none;
+}
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  display: block;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--text);
+  background: var(--surface-2);
+  text-decoration: none;
+}
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.5rem;
+    margin-top: 0.25rem;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+}
+.eyebrow {
+  color: var(--blue);
+  font-family: monospace;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+}
+.hero h1 {
+  background: linear-gradient(90deg, var(--text), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lead {
+  max-width: 60ch;
+  margin-inline: auto;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.tagline {
+  color: var(--violet);
+  font-style: italic;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* Stats strip */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--gap);
+  padding-block: 1rem;
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 2rem;
+  color: var(--blue);
+}
+.stat span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Cards and tags */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glow);
+  border-color: var(--violet);
+}
+.card h3 a {
+  color: var(--text);
+}
+.card-kicker {
+  color: var(--blue);
+  font-family: monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3rem;
+}
+.card-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0.75rem 0 0;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tag {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.1rem 0.65rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Post page */
+.post {
+  max-width: 70ch;
+  margin-inline: auto;
+}
+.post-head {
+  margin-bottom: 2rem;
+}
+.post h2 {
+  margin-top: 1.8em;
+  color: var(--blue);
+}
+.post li {
+  margin-bottom: 0.4rem;
+}
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Tables and lists */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  color: var(--muted);
+  font-weight: 600;
+  width: 40%;
+}
+
+/* GWA bars */
+.bars {
+  display: grid;
+  gap: 0.6rem;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) 1fr 60px;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+.bar-track {
+  background: var(--surface-2);
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), var(--blue));
+  border-radius: 999px;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .about-grid {
+    grid-template-columns: 220px 1fr;
+  }
+}
+.avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-head);
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  box-shadow: var(--glow);
+}
+.quote {
+  border-left: 3px solid var(--violet);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Contact form */
+.contact-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+form {
+  display: grid;
+  gap: 1rem;
+}
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+input,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  width: 100%;
+}
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.form-status {
+  min-height: 1.5em;
+  color: var(--blue);
+  margin: 0;
+}
+@@@ FILE: src/data/site.js
+// Site-wide information. Edit the text here instead of inside the page code.
+export const site = {
+  title: 'Project: Conquest',
+  tagline: 'Forged Through Challenges. Destined for Greatness.',
+  author: 'Dave G. Lagradilla',
+  motto: 'History is written by the victors.',
+  email: 'davelagradilla@gmail.com',
+  github: 'https://github.com/akicalli',
+  instagram: 'https://www.instagram.com/_dave.aki',
+  facebook: 'https://www.facebook.com/aintdeybb',
+  // Paste your Formspree form ID here (example: 'xyzabcde').
+  // While it is empty, the contact form opens the visitor's email app instead.
+  formspreeId: '',
+}
+
+export const nav = [
+  { key: 'home', label: 'Home', href: '/index.html' },
+  { key: 'journey', label: 'Journey', href: '/journey.html' },
+  { key: 'ojt', label: 'OJT', href: '/ojt.html' },
+  { key: 'reflection', label: 'Reflection', href: '/post.html?slug=final-reflection' },
+  { key: 'projects', label: 'Projects', href: '/projects.html' },
+  { key: 'about', label: 'About', href: '/about.html' },
+  { key: 'contact', label: 'Contact', href: '/contact.html' },
+]
+
+export const stats = [
+  { value: '4', label: 'Years of study' },
+  { value: '5', label: 'Dean\u2019s lister semesters' },
+  { value: '500', label: 'OJT hours' },
+  { value: '5', label: 'Languages used' },
+]
+
+export const ojt = {
+  Company: 'Helpline Management Corp.',
+  Role: 'Trainee',
+  Dates: 'August 4 \u2013 November 13, 2026',
+  'Total hours': '500',
+  Setup: 'Onsite',
+  Supervisor: 'Angeline V. Sarceno',
+}
+
+export const skills = [
+  { name: 'Laravel', level: 'Intermediate' },
+  { name: 'PHP', level: 'Intermediate' },
+  { name: 'HTML, CSS and JavaScript', level: 'Intermediate' },
+  { name: 'Java', level: 'Intermediate' },
+  { name: 'Python', level: 'Intermediate' },
+  { name: 'Visual Basic', level: 'Intermediate' },
+]
+
+export const gwa = [
+  { label: '1st Year, 1st Sem', value: 92.99 },
+  { label: '1st Year, 2nd Sem', value: 95.06 },
+  { label: '2nd Year, 1st Sem', value: 93.51 },
+  { label: '2nd Year, 2nd Sem', value: 94.82 },
+  { label: '3rd Year, 1st Sem', value: 94.74 },
+  { label: '3rd Year, 2nd Sem', value: 94.6 },
+]
+
+export const projects = [
+  {
+    name: 'Financial Report (POS System)',
+    summary:
+      'A POS system with role-based access for a Liaison and an Admin. Sales, expenses and payables entered on the company website are pulled in, then checked step by step: audit, remit report, validation, bank deposit and bank verification.',
+    tech: ['Laravel', 'PHP', 'HTML', 'CSS', 'JavaScript'],
+    role: 'Developer (OJT trainee) at Helpline Management Corp.',
+    status: 'About 80% complete, revisions pending. Private client system, so there is no public link.',
+  },
+  {
+    name: 'PASIJODA Pickup Stop Optimization (Thesis)',
+    summary:
+      'Our thesis: Development and Evaluation of a Web-Based Passenger-Demand-Driven Pickup Stop Optimization System for PASIJODA Jeepneys.',
+    tech: ['Web development'],
+    role: 'Group leader',
+    status: 'Research proposal stage (in progress).',
+  },
+  {
+    name: 'Visual Basic Game',
+    summary: 'A game I created in 2nd year using Visual Basic.',
+    tech: ['Visual Basic'],
+    role: 'Creator',
+    status: 'Completed in 2nd year.',
+  },
+  {
+    name: 'Motherboard Replica',
+    summary: 'A replica of a motherboard that included all of its parts, made in 3rd year.',
+    tech: ['Computer architecture'],
+    role: 'Group member',
+    status: 'Completed in 3rd year.',
+  },
+]
+@@@ FILE: src/data/posts.js
+// All blog posts live here. Each post is plain data; one template (post.js) renders them.
+// body blocks: { h: heading, p: paragraph, list: [items], ordered: true|false }
+export const posts = [
+  {
+    slug: 'year-1',
+    category: 'journey',
+    chapter: 'Chapter 1',
+    title: 'The Awakening',
+    period: 'SY 2023\u20132024 \u00b7 1st Year',
+    excerpt:
+      'I walked into college nervous and walked out able to write code on paper. Here\u2019s how my first year changed me.',
+    tags: ['1st Year', 'Java', 'Python', 'Adjusting'],
+    body: [
+      {
+        p: `College started with a lot of firsts: a new school, a new schedule and a field I had never studied seriously. At AISAT College of Dasmari\u00f1as, my first year in BS Computer Science was mostly about learning how to be a college student.`,
+      },
+      {
+        h: 'The subjects',
+        p: `The first semester gave me Introduction to Computing, Computer Programming 1 and Programming Languages, alongside Filipino 1, Mathematics in the Modern World, Art Appreciation, Science, Technology and Society, NSTP 1 and PE 1. In the second semester I took Computer Programming 2, Computational Science, Operating Systems and College Algebra, plus Filipino sa Iba\u2019t Ibang Disiplina, Understanding the Self, The Contemporary World, NSTP 2 and PE 2. My GWA was 92.99% in the first semester and 95.06% in the second.`,
+      },
+      {
+        h: 'What I worked with',
+        p: `The main languages that year were Java and Python, and they became the foundation for everything that followed.`,
+      },
+      {
+        h: 'The challenge',
+        p: `My biggest challenge was simply adjusting to college life. The workload, the pace and the independence were all new to me. I handled it by getting my mind into it: deciding that I was here to do this and acting like it.`,
+      },
+      {
+        h: 'My proudest moment',
+        p: `Learning to code in Java and Python well enough that I could write programs on paper. Seeing the logic in my head turn into code was when CS started to feel real.`,
+      },
+      {
+        h: 'What I learned',
+        p: `Beyond the languages, I learned that studying this field makes me happy.`,
+      },
+      {
+        h: 'Advice for a new 1st-year student',
+        p: `Ready is not a feeling. Don\u2019t wait until you feel ready. Do the things you want to do, and decide that you are ready.`,
+      },
+    ],
+  },
+  {
+    slug: 'year-2',
+    category: 'journey',
+    chapter: 'Chapter 2',
+    title: 'Mastering Time',
+    period: 'SY 2024\u20132025 \u00b7 2nd Year',
+    excerpt: 'Heavier subjects, tighter schedules and my first game. Second year taught me that time is the real resource.',
+    tags: ['2nd Year', 'Visual Basic', 'Time Management', 'Algorithms'],
+    body: [
+      {
+        p: `Second year raised the difficulty. The subjects stopped being introductions and started getting serious.`,
+      },
+      {
+        h: 'The subjects',
+        p: `The first semester included Data Structures and Algorithms, Discrete Structure 1, Object-Oriented Programming, Information Assurance and Security 1 and Fundamentals of Accounting 1, plus Mathematics, Science and Technology, Arts and Humanities, Purposive Communication and PE 3. The second semester brought Algorithms and Complexity, Discrete Structure 2, Fundamentals of Information Systems, Graphics and Visual Computing, Information Assurance and Security 2, System Fundamentals, Reading in Philippine History and PE 4. My GWA was 93.51% in the first semester and 94.82% in the second.`,
+      },
+      {
+        h: 'The challenge',
+        p: `Time management. With more subjects that needed real study, I couldn\u2019t rely on last-minute effort anymore. I made plans and schedules, and I stuck to them as long as I could.`,
+      },
+      {
+        h: 'My proudest moment',
+        p: `I created a game using Visual Basic.`,
+      },
+      {
+        h: 'What I learned',
+        p: `Visual Basic, and a lot about discipline. Compared to first year, the biggest difference was growth: in my skills and in how I handled my own time.`,
+      },
+    ],
+  },
+  {
+    slug: 'year-3',
+    category: 'journey',
+    chapter: 'Chapter 3',
+    title: 'Holding the Line',
+    period: 'SY 2025\u20132026 \u00b7 3rd Year',
+    excerpt: 'My interest in school dipped, but my interest in coding didn\u2019t. Third year was about holding on until the finish line.',
+    tags: ['3rd Year', 'Hardware', 'OS', 'AI', 'Perseverance'],
+    body: [
+      {
+        p: `By third year, the subjects went deeper into how computers actually work.`,
+      },
+      {
+        h: 'The subjects',
+        p: `The first semester had Automata Theory and Formal Languages, Architecture and Organization, Information Management, Intelligent Systems, IT Infrastructure and Network Technologies, Systems Integration, The Life and Works of Rizal and a GE elective in Social Sciences and Philosophy. The second semester had Application Development and Emerging Technologies, Human Computer Interaction 1, Networks and Communications, Parallel and Distributed Computing and Ethics. My GWA was 94.74% in the first semester and 94.60% in the second.`,
+      },
+      {
+        h: 'The challenge',
+        p: `I started to lose interest in school. When you are this far in, it gets tiring. I handled it by reminding myself that I just needed to hold on a bit longer, because the finish line would come soon.`,
+      },
+      {
+        h: 'My proudest moment',
+        p: `My group and I made a replica of a motherboard that included all of its parts.`,
+      },
+      {
+        h: 'What I learned',
+        p: `The concepts behind how a computer works, how an operating system runs, and the basics of AI.`,
+      },
+      {
+        h: 'Finding my direction',
+        p: `I also realized something about myself: coding suits me. That year had less of it than I wanted, and I missed it. Finishing a program gives me a real sense of accomplishment, and that is the feeling I want from my career.`,
+      },
+    ],
+  },
+  {
+    slug: 'year-4',
+    category: 'journey',
+    chapter: 'Chapter 4',
+    title: 'The Final Gate',
+    period: '4th Year \u00b7 In Progress',
+    excerpt: 'Thesis leader, software engineering student and nearly a graduate. The last gate is the hardest one.',
+    tags: ['4th Year', 'Thesis', 'Software Engineering', 'Web Development'],
+    body: [
+      {
+        p: `This is the year everything comes together, and I am writing it while it is still in progress.`,
+      },
+      {
+        h: 'The subjects',
+        p: `This semester I am taking Human Computer Interaction 2, Software Engineering 1, Thesis Writing 1 and Social Issues and Professional Practice.`,
+      },
+      {
+        h: 'The thesis',
+        p: `I am the leader of our thesis group. Our research proposal is titled \u201cDevelopment and Evaluation of a Web-Based Passenger-Demand-Driven Pickup Stop Optimization System for PASIJODA Jeepneys.\u201d`,
+      },
+      {
+        h: 'The challenge',
+        p: `The thesis is probably the biggest challenge of my whole course. My plan for handling it is simple: just do it, one step at a time.`,
+      },
+      {
+        h: 'What I have learned so far',
+        p: `Web development, and what it feels like to work in a real working environment. More on that in my OJT posts.`,
+      },
+      {
+        h: 'How I feel',
+        p: `Happy, and a little relieved, because I am close to the finish line. My proudest moment has not happened yet: it will be the day we finish this thesis.`,
+      },
+    ],
+  },
+  {
+    slug: 'ojt-1',
+    category: 'ojt',
+    chapter: 'OJT 1',
+    title: 'Day One: Nerves and Laravel',
+    period: 'August 2026 \u00b7 OJT',
+    excerpt: 'The first day of OJT was nerve-wracking and exciting at the same time.',
+    tags: ['OJT', 'Onboarding', 'Laravel'],
+    body: [
+      {
+        p: `Like anything you do for the first time, my first day was nerve-wracking and exciting at once. We were introduced to the Laravel framework, and our first task was to study and learn it.`,
+      },
+      {
+        h: 'My first tasks',
+        p: `Right away I was given work that would later become my development task: encoding sales, expenses, payables and inventory records into sheets for the company\u2019s clients. It looked simple, but it showed me what the data I would later build a system around really looked like.`,
+      },
+      {
+        h: 'What surprised me',
+        p: `The mental toll. When you focus hard on a task for long hours, it is mentally exhausting in a way school rarely prepared me for.`,
+      },
+    ],
+  },
+  {
+    slug: 'ojt-2',
+    category: 'ojt',
+    chapter: 'OJT 2',
+    title: 'Building the Financial Report System',
+    period: 'August\u2013November 2026 \u00b7 OJT',
+    excerpt: 'A POS system with role access, built to catch mistakes before money moves.',
+    tags: ['OJT', 'Laravel', 'POS', 'Financial Report'],
+    body: [
+      {
+        p: `My main project was a POS system focused on a Financial Report, with role-based access between a Liaison and an Admin.`,
+      },
+      {
+        h: 'How it works',
+        p: `Sales, expenses and payables are entered through the company\u2019s existing website. My system takes that data, and the different roles then check it for mistakes, which matters because real money is involved. The flow runs through audit, remit report, validation, deposit in the bank and bank verification.`,
+      },
+      {
+        h: 'Tools',
+        p: `Laravel, together with PHP, HTML, CSS and JavaScript.`,
+      },
+      {
+        h: 'The hardest part',
+        p: `The whole system was hard, because it involves accounting and has to match real-life scenarios. I solved problems by thinking them through and trying again and again, because programming is trial and error, with help from my supervisors and fellow interns.`,
+      },
+      {
+        h: 'What I am proud of',
+        p: `The Financial Report system itself. It is about 80% complete, with some revisions still needed after our last presentation.`,
+      },
+    ],
+  },
+  {
+    slug: 'ojt-3',
+    category: 'ojt',
+    chapter: 'OJT 3',
+    title: 'Mistakes, Feedback and Growth',
+    period: 'August\u2013November 2026 \u00b7 OJT',
+    excerpt: 'Logic errors, forgotten UI/UX and the soft skills that grew along the way.',
+    tags: ['OJT', 'Growth', 'Soft Skills'],
+    body: [
+      {
+        h: 'My mistakes',
+        p: `Mostly logic errors. When I code, I sometimes forget to think about how the system will really be used, and UI/UX slips my mind.`,
+      },
+      {
+        h: 'Feedback I received',
+        p: `My supervisor said I understand tasks easily and do things properly with guidance, and that I am not afraid to ask questions. That feedback mattered to me, because asking is how I got through the hardest parts.`,
+      },
+      {
+        h: 'Soft skills I improved',
+        list: ['Communication', 'Time management', 'Work sorting', 'Work prioritization'],
+      },
+    ],
+  },
+  {
+    slug: 'ojt-4',
+    category: 'ojt',
+    chapter: 'OJT 4',
+    title: '500 Hours, Done',
+    period: 'November 2026 \u00b7 OJT',
+    excerpt: 'From August to November, 500 hours of real work. Here is what I took away.',
+    tags: ['OJT', 'Reflection', 'Highlights'],
+    body: [
+      {
+        p: `From August 4 to November 13, 2026, I completed 500 hours of onsite OJT at Helpline Management Corp.`,
+      },
+      {
+        h: 'What I take away',
+        p: `OJT showed me what development feels like outside the classroom: real data, real money involved and real people who depend on the system being right.`,
+      },
+      {
+        h: 'Who helped',
+        p: `My supervisor, Angeline V. Sarceno, and my fellow interns helped me through the hardest tasks, and I am grateful to them.`,
+      },
+      {
+        h: 'How I grew',
+        p: `I came out with better communication, time management, work sorting and work prioritization, and with more confidence in asking questions when I am stuck.`,
+      },
+    ],
+  },
+  {
+    slug: 'final-reflection',
+    category: 'reflection',
+    chapter: 'Final Reflection',
+    title: 'You Made the You of Today',
+    period: 'From 1st Year to OJT',
+    excerpt: 'From a nervous freshman to a trainee building a financial system. A look back.',
+    tags: ['Reflection', 'Lessons', 'Goals'],
+    body: [
+      {
+        p: `Looking back from first year to OJT, I changed in two ways. The first is knowledge: I went from writing Java and Python on paper to building a Laravel system for real clients. The second is character. I am more mature now than I was then.`,
+      },
+      {
+        h: 'Three lessons I am taking with me',
+        list: ['Do it, even while scared.', 'Ready is a decision.', 'Everything starts with small things.'],
+        ordered: true,
+      },
+      {
+        h: 'Who helped me',
+        p: `My family, my friends and the teachers who were close to me.`,
+      },
+      {
+        h: 'To my 1st-year self',
+        p: `Do the things that will make you happy.`,
+      },
+      {
+        h: 'What is next',
+        p: `Of course, finding a job and continuing to learn new skills.`,
+      },
+      {
+        h: 'To everyone reading',
+        p: `You made the you of today.`,
+      },
+    ],
+  },
+]
+@@@ FILE: src/js/utils.js
+// Small helpers shared by the page modules.
+
+// Turns text into safe HTML text.
+export function esc(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+}
+
+export function postUrl(slug) {
+  return `/post.html?slug=${encodeURIComponent(slug)}`
+}
+
+// Estimated reading time (about 200 words per minute).
+export function readMins(post) {
+  const text = post.body.map((b) => [b.h || '', b.p || '', ...(b.list || [])].join(' ')).join(' ')
+  return Math.max(1, Math.round(text.split(/\s+/).length / 200))
+}
+
+export function tagList(tags) {
+  return `<div class="tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`
+}
+
+// One post preview card, used on Home, Journey and OJT pages.
+export function postCard(post) {
+  return `
+    <article class="card">
+      <p class="card-kicker">${esc(post.chapter)}</p>
+      <h3><a href="${postUrl(post.slug)}">${esc(post.title)}</a></h3>
+      <p>${esc(post.excerpt)}</p>
+      ${tagList(post.tags)}
+      <p class="card-meta">${esc(post.period)} \u00b7 ${readMins(post)} min read</p>
+    </article>`
+}
+@@@ FILE: src/js/layout.js
+// Builds the navbar and footer once so every page shares the same markup.
+import { site, nav } from '../data/site.js'
+
+export function setActiveNav(key) {
+  document.querySelectorAll('.nav-links a').forEach((a) => {
+    if (a.dataset.nav === key) a.setAttribute('aria-current', 'page')
+    else a.removeAttribute('aria-current')
+  })
+}
+
+export function renderLayout() {
+  const links = nav.map((item) => `<li><a href="${item.href}" data-nav="${item.key}">${item.label}</a></li>`).join('')
+
+  const header = document.createElement('header')
+  header.className = 'site-header'
+  header.innerHTML = `
+    <div class="container nav">
+      <a class="brand" href="/index.html">Project<span>:</span> Conquest</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">\u2630</button>
+      <nav aria-label="Main"><ul class="nav-links" id="nav-links">${links}</ul></nav>
+    </div>`
+
+  const skip = document.createElement('a')
+  skip.className = 'skip-link'
+  skip.href = '#main'
+  skip.textContent = 'Skip to content'
+
+  const footer = document.createElement('footer')
+  footer.className = 'site-footer'
+  footer.innerHTML = `
+    <div class="container">
+      <div class="footer-links">
+        <a href="${site.github}" target="_blank" rel="noopener">GitHub</a>
+        <a href="${site.instagram}" target="_blank" rel="noopener">Instagram</a>
+        <a href="${site.facebook}" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:${site.email}">Email</a>
+      </div>
+      <p>${site.motto} \u00b7 \u00a9 ${new Date().getFullYear()} ${site.author}</p>
+    </div>`
+
+  document.body.prepend(header)
+  document.body.prepend(skip)
+  document.body.append(footer)
+
+  // Mobile menu toggle
+  const toggle = header.querySelector('.nav-toggle')
+  const list = header.querySelector('.nav-links')
+  toggle.addEventListener('click', () => {
+    const open = list.classList.toggle('open')
+    toggle.setAttribute('aria-expanded', String(open))
+  })
+
+  setActiveNav(document.body.dataset.page)
+}
+@@@ FILE: src/js/main.js
+// Entry point for every page: loads styles, builds the layout, then runs the page's own module.
+import '../styles/variables.css'
+import '../styles/base.css'
+import '../styles/components.css'
+import { renderLayout } from './layout.js'
+
+renderLayout()
+
+// Vite bundles every file in ./pages; the <body data-page="..."> value picks which one runs.
+const modules = import.meta.glob('./pages/*.js')
+const page = document.body.dataset.page
+const main = document.getElementById('main')
+
+modules[`./pages/${page}.js`]?.().then((m) => m.default(main))
+@@@ FILE: src/js/pages/home.js
+import { site, stats } from '../../data/site.js'
+import { posts } from '../../data/posts.js'
+import { postCard } from '../utils.js'
+
+export default function home(main) {
+  const cards = (category) =>
+    posts
+      .filter((p) => p.category === category)
+      .map(postCard)
+      .join('')
+
+  main.innerHTML = `
+    <section class="hero section">
+      <p class="eyebrow">[ SYSTEM ] A new chapter has begun</p>
+      <h1>${site.title}</h1>
+      <p class="lead">Hi, I\u2019m Dave. This is the story of how I went from my first line of Java to 500 hours of real-world OJT, one chapter at a time.</p>
+      <p class="tagline">${site.tagline}</p>
+      <div class="hero-actions">
+        <a class="btn" href="/post.html?slug=year-1">Begin the Journey</a>
+        <a class="btn btn-ghost" href="/about.html">Meet the Hunter</a>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Quick stats">
+      ${stats.map((s) => `<div class="stat"><strong>${s.value}</strong><span>${s.label}</span></div>`).join('')}
+    </section>
+
+    <section class="section">
+      <h2>The Chapters</h2>
+      <div class="grid">${cards('journey')}</div>
+    </section>
+
+    <section class="section">
+      <h2>On the Job</h2>
+      <div class="grid">${cards('ojt')}</div>
+    </section>`
+}
+@@@ FILE: src/js/pages/journey.js
+import { posts } from '../../data/posts.js'
+import { gwa } from '../../data/site.js'
+import { postCard, esc } from '../utils.js'
+
+export default function journey(main) {
+  const bars = gwa
+    .map(
+      (g) => `
+      <div class="bar-row">
+        <span>${esc(g.label)}</span>
+        <div class="bar-track" role="img" aria-label="${esc(g.label)}: ${g.value}%"><div class="bar-fill" style="width:${g.value}%"></div></div>
+        <strong>${g.value}%</strong>
+      </div>`
+    )
+    .join('')
+
+  main.innerHTML = `
+    <section class="section">
+      <h1>The Journey</h1>
+      <p class="lead">One chapter for every year of my BS Computer Science course at AISAT College of Dasmari\u00f1as.</p>
+      <div class="grid">${posts.filter((p) => p.category === 'journey').map(postCard).join('')}</div>
+    </section>
+
+    <section class="section">
+      <h2>GWA by Semester</h2>
+      <div class="bars">${bars}</div>
+    </section>`
+}
+@@@ FILE: src/js/pages/ojt.js
+import { posts } from '../../data/posts.js'
+import { ojt } from '../../data/site.js'
+import { postCard, esc } from '../utils.js'
+
+export default function ojtPage(main) {
+  const rows = Object.entries(ojt)
+    .map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`)
+    .join('')
+
+  main.innerHTML = `
+    <section class="section">
+      <h1>On-the-Job Training</h1>
+      <p class="lead">500 hours of real work, from my first day to my last.</p>
+      <div class="card table-wrap"><table><tbody>${rows}</tbody></table></div>
+    </section>
+
+    <section class="section">
+      <h2>OJT Chapters</h2>
+      <div class="grid">${posts.filter((p) => p.category === 'ojt').map(postCard).join('')}</div>
+    </section>`
+}
+@@@ FILE: src/js/pages/post.js
+// One template for every post: post.html?slug=year-1
+import { posts } from '../../data/posts.js'
+import { esc, readMins, postUrl, tagList } from '../utils.js'
+import { setActiveNav } from '../layout.js'
+
+function renderBlock(b) {
+  const heading = b.h ? `<h2>${esc(b.h)}</h2>` : ''
+  const paragraph = b.p ? `<p>${esc(b.p)}</p>` : ''
+  const tag = b.ordered ? 'ol' : 'ul'
+  const list = b.list ? `<${tag}>${b.list.map((li) => `<li>${esc(li)}</li>`).join('')}</${tag}>` : ''
+  return heading + paragraph + list
+}
+
+export default function post(main) {
+  const slug = new URLSearchParams(location.search).get('slug')
+  const i = posts.findIndex((p) => p.slug === slug)
+
+  if (i === -1) {
+    main.innerHTML = `
+      <section class="section post">
+        <h1>Chapter not found</h1>
+        <p>That chapter does not exist.</p>
+        <a class="btn" href="/journey.html">Back to the journey</a>
+      </section>`
+    return
+  }
+
+  const p = posts[i]
+  const prev = posts[i - 1]
+  const next = posts[i + 1]
+
+  document.title = `${p.title} | Project: Conquest`
+  setActiveNav(p.category)
+
+  main.innerHTML = `
+    <article class="section post">
+      <header class="post-head">
+        <p class="card-kicker">${esc(p.chapter)} \u00b7 ${esc(p.period)}</p>
+        <h1>${esc(p.title)}</h1>
+        <p class="card-meta">${readMins(p)} min read</p>
+        ${tagList(p.tags)}
+      </header>
+      ${p.body.map(renderBlock).join('')}
+      <nav class="post-nav" aria-label="More chapters">
+        ${prev ? `<a class="btn btn-ghost" href="${postUrl(prev.slug)}">\u2190 ${esc(prev.title)}</a>` : '<span></span>'}
+        ${next ? `<a class="btn" href="${postUrl(next.slug)}">${esc(next.title)} \u2192</a>` : ''}
+      </nav>
+    </article>`
+}
+@@@ FILE: src/js/pages/projects.js
+import { projects } from '../../data/site.js'
+import { esc, tagList } from '../utils.js'
+
+export default function projectsPage(main) {
+  const cards = projects
+    .map(
+      (p) => `
+      <article class="card">
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.summary)}</p>
+        ${tagList(p.tech)}
+        <p class="card-meta"><strong>Role:</strong> ${esc(p.role)}</p>
+        <p class="card-meta"><strong>Status:</strong> ${esc(p.status)}</p>
+      </article>`
+    )
+    .join('')
+
+  main.innerHTML = `
+    <section class="section">
+      <h1>Projects</h1>
+      <p class="lead">Things I built along the way.</p>
+      <div class="grid">${cards}</div>
+    </section>`
+}
+@@@ FILE: src/js/pages/about.js
+import { site, skills } from '../../data/site.js'
+import { esc } from '../utils.js'
+
+export default function about(main) {
+  const rows = skills.map((s) => `<tr><th scope="row">${esc(s.name)}</th><td>${esc(s.level)}</td></tr>`).join('')
+
+  main.innerHTML = `
+    <section class="section">
+      <h1>Meet the Hunter</h1>
+      <div class="about-grid">
+        <div class="avatar" aria-hidden="true">DL</div>
+        <div>
+          <p>I\u2019m <strong>${site.author}</strong>, 21, from Dasmari\u00f1as, Cavite, and a BS Computer Science student at AISAT College of Dasmari\u00f1as (2023\u20132026). I like coding because finishing a program gives me a real sense of accomplishment.</p>
+          <p>Outside of school, I play basketball and online games (Mobile Legends, Call of Duty Mobile and Valorant), and I\u2019m into anime and manhwas.</p>
+          <p class="quote">\u201c${site.motto}\u201d</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Skills</h2>
+      <div class="card table-wrap"><table><tbody>${rows}</tbody></table></div>
+    </section>
+
+    <section class="section">
+      <h2>Achievement</h2>
+      <p>Dean\u2019s Lister from 1st year 2nd semester to 3rd year.</p>
+    </section>`
+}
+@@@ FILE: src/js/pages/contact.js
+import { site } from '../../data/site.js'
+
+export default function contact(main) {
+  main.innerHTML = `
+    <section class="section">
+      <h1>Send a Message</h1>
+      <div class="contact-grid">
+        <ul class="contact-list">
+          <li><strong>Email:</strong> <a href="mailto:${site.email}">${site.email}</a></li>
+          <li><strong>GitHub:</strong> <a href="${site.github}" target="_blank" rel="noopener">github.com/akicalli</a></li>
+          <li><strong>Instagram:</strong> <a href="${site.instagram}" target="_blank" rel="noopener">@_dave.aki</a></li>
+          <li><strong>Facebook:</strong> <a href="${site.facebook}" target="_blank" rel="noopener">Dave on Facebook</a></li>
+        </ul>
+        <form id="contact-form" novalidate>
+          <label>Name <input name="name" type="text" autocomplete="name" required /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Message <textarea name="message" required></textarea></label>
+          <button class="btn" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>`
+
+  const form = main.querySelector('#contact-form')
+  const status = main.querySelector('#form-status')
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const data = Object.fromEntries(new FormData(form))
+
+    if (!data.name || !data.email || !data.message) {
+      status.textContent = 'Please fill in your name, email and message.'
+      return
+    }
+
+    // With a Formspree ID the message is sent directly; without one, the email app opens.
+    if (site.formspreeId) {
+      try {
+        const res = await fetch(`https://formspree.io/f/${site.formspreeId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        })
+        if (!res.ok) throw new Error('Request failed')
+        form.reset()
+        status.textContent = 'Message sent. Thank you!'
+      } catch {
+        status.textContent = 'Something went wrong. Please email me directly instead.'
+      }
+    } else {
+      const subject = encodeURIComponent(`Message from ${data.name}`)
+      const body = encodeURIComponent(`${data.message}\n\nFrom: ${data.name} (${data.email})`)
+      status.textContent = 'Opening your email app\u2026'
+      location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
+    }
+  })
+}

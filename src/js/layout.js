@@ -1,0 +1,54 @@
+// Builds the navbar and footer once so every page shares the same markup.
+import { site, nav } from '../data/site.js'
+
+export function setActiveNav(key) {
+  document.querySelectorAll('.nav-links a').forEach((a) => {
+    if (a.dataset.nav === key) a.setAttribute('aria-current', 'page')
+    else a.removeAttribute('aria-current')
+  })
+}
+
+export function renderLayout() {
+  const links = nav.map((item) => `<li><a href="${item.href}" data-nav="${item.key}">${item.label}</a></li>`).join('')
+
+  const header = document.createElement('header')
+  header.className = 'site-header'
+  header.innerHTML = `
+    <div class="container nav">
+      <a class="brand" href="/index.html">Project<span>:</span> Conquest</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">\u2630</button>
+      <nav aria-label="Main"><ul class="nav-links" id="nav-links">${links}</ul></nav>
+    </div>`
+
+  const skip = document.createElement('a')
+  skip.className = 'skip-link'
+  skip.href = '#main'
+  skip.textContent = 'Skip to content'
+
+  const footer = document.createElement('footer')
+  footer.className = 'site-footer'
+  footer.innerHTML = `
+    <div class="container">
+      <div class="footer-links">
+        <a href="${site.github}" target="_blank" rel="noopener">GitHub</a>
+        <a href="${site.instagram}" target="_blank" rel="noopener">Instagram</a>
+        <a href="${site.facebook}" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:${site.email}">Email</a>
+      </div>
+      <p>${site.motto} \u00b7 \u00a9 ${new Date().getFullYear()} ${site.author}</p>
+    </div>`
+
+  document.body.prepend(header)
+  document.body.prepend(skip)
+  document.body.append(footer)
+
+  // Mobile menu toggle
+  const toggle = header.querySelector('.nav-toggle')
+  const list = header.querySelector('.nav-links')
+  toggle.addEventListener('click', () => {
+    const open = list.classList.toggle('open')
+    toggle.setAttribute('aria-expanded', String(open))
+  })
+
+  setActiveNav(document.body.dataset.page)
+}
