@@ -14,6 +14,7 @@ Built for SE101 (Software Engineering 1) by Dave G. Lagradilla, BS Computer Scie
 | Home | Intro, quick stats, and links to every chapter |
 | Journey | The four year posts (1st to 4th year) and a GWA-by-semester chart |
 | OJT | OJT overview card and four OJT posts |
+| Sanctuary | An illustrated, clickable map of the site that grows with your rank |
 | Reflection | The final reflection post |
 | Projects | Projects built during my studies and OJT |
 | About | Short bio, skills and achievements |
@@ -28,6 +29,8 @@ In total there are 9 posts: 4 year posts, 4 OJT posts and 1 final reflection.
 - **Save, export, import and reset:** progress is stored in the browser (localStorage) and can be exported as a small JSON file.
 - **Reading progress bar** on every chapter.
 - **GWA chart** drawn with plain HTML and CSS.
+- **Sanctuary hub:** a clickable SVG scene where cleared chapters summon shadow soldiers.
+- **About photo toggle:** switch between an anime-style portrait and a real photo.
 - **Responsive navigation** with a mobile menu, a skip link and keyboard-friendly focus styles.
 
 ## Tech stack
@@ -45,7 +48,7 @@ No website builders, CMS platforms or templates are used.
 ```
 conquest-blog/
 ├─ index.html, journey.html, ojt.html, post.html,
-│  projects.html, about.html, contact.html, 404.html
+│  projects.html, about.html, contact.html, sanctuary.html, 404.html
 ├─ public/                 favicon
 └─ src/
    ├─ data/
@@ -63,7 +66,9 @@ conquest-blog/
       ├─ variables.css     colors, fonts and spacing
       ├─ base.css          reset, typography and layout
       ├─ components.css    navbar, cards, tables, forms
-      └─ hud.css           System window, toast and progress bar
+      ├─ hud.css           System window, toast and progress bar
+      ├─ about.css         About page photo toggle
+      └─ sanctuary.css     Sanctuary scene
 ```
 
 ## How it works

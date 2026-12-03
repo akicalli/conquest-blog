@@ -146,6 +146,9 @@ export function initHud(header) {
     if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) setOpen(false)
   })
 
+  // The mobile menu asks the System Window to close when it opens.
+  window.addEventListener('conquest:close-hud', () => setOpen(false))
+
   // Any change to the save (read a chapter, import, reset) refreshes the HUD.
   window.addEventListener('conquest:update', () => {
     renderButton()

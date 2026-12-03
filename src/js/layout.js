@@ -46,9 +46,22 @@ export function renderLayout() {
   // Mobile menu toggle
   const toggle = header.querySelector('.nav-toggle')
   const list = header.querySelector('.nav-links')
+  const closeMenu = () => {
+    list.classList.remove('open')
+    toggle.setAttribute('aria-expanded', 'false')
+  }
   toggle.addEventListener('click', () => {
     const open = list.classList.toggle('open')
     toggle.setAttribute('aria-expanded', String(open))
+    // Only one dropdown at a time: close the System Window when the menu opens.
+    if (open) window.dispatchEvent(new CustomEvent('conquest:close-hud'))
+  })
+  // Close the mobile menu with Escape, by clicking elsewhere, or when the System Window button is used.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu()
+  })
+  document.addEventListener('click', (e) => {
+    if (!header.contains(e.target) || e.target.closest('.hud-btn')) closeMenu()
   })
 
   initHud(header)
