@@ -38,9 +38,18 @@
 .hud-xp {
   color: var(--muted);
 }
+.hud-rank {
+  white-space: nowrap;
+}
 @media (max-width: 520px) {
-  .hud-xp {
+  .hud-xp,
+  .hud-bar {
     display: none;
+  }
+  .brand {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
   }
 }
 
