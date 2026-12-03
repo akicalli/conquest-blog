@@ -18,6 +18,7 @@ export default defineConfig({
         projects: page('projects.html'),
         about: page('about.html'),
         contact: page('contact.html'),
+        notfound: page('404.html'),
       },
     },
   },
