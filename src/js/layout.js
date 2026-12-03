@@ -1,5 +1,6 @@
 // Builds the navbar and footer once so every page shares the same markup.
 import { site, nav } from '../data/site.js'
+import { initHud } from './hud.js'
 
 export function setActiveNav(key) {
   document.querySelectorAll('.nav-links a').forEach((a) => {
@@ -50,5 +51,6 @@ export function renderLayout() {
     toggle.setAttribute('aria-expanded', String(open))
   })
 
+  initHud(header)
   setActiveNav(document.body.dataset.page)
 }

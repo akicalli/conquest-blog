@@ -2,6 +2,7 @@
 import { posts } from '../../data/posts.js'
 import { esc, readMins, postUrl, tagList } from '../utils.js'
 import { setActiveNav } from '../layout.js'
+import { trackReading } from '../reading.js'
 
 function renderBlock(b) {
   const heading = b.h ? `<h2>${esc(b.h)}</h2>` : ''
@@ -46,4 +47,6 @@ export default function post(main) {
         ${next ? `<a class="btn" href="${postUrl(next.slug)}">${esc(next.title)} \u2192</a>` : ''}
       </nav>
     </article>`
+
+  trackReading(p, main.querySelector('.post'))
 }

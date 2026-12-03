@@ -18,7 +18,7 @@ body {
   background: radial-gradient(1200px 600px at 80% -10%, rgba(139, 92, 246, 0.18), transparent), var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.65;
 }
 
