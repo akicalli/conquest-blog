@@ -17,6 +17,7 @@ export const nav = [
   { key: 'home', label: 'Home', href: '/index.html' },
   { key: 'journey', label: 'Journey', href: '/journey.html' },
   { key: 'ojt', label: 'OJT', href: '/ojt.html' },
+  { key: 'sanctuary', label: 'Sanctuary', href: '/sanctuary.html' },
   { key: 'reflection', label: 'Reflection', href: '/post.html?slug=final-reflection' },
   { key: 'projects', label: 'Projects', href: '/projects.html' },
   { key: 'about', label: 'About', href: '/about.html' },

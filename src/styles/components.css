@@ -15,6 +15,7 @@
   position: relative;
 }
 .brand {
+  white-space: nowrap;
   font-family: var(--font-head);
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -57,7 +58,7 @@
   background: var(--surface-2);
   text-decoration: none;
 }
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .nav-toggle {
     display: block;
   }
@@ -113,9 +114,11 @@
 }
 .lead {
   max-width: 60ch;
-  margin-inline: auto;
   color: var(--muted);
   font-size: 1.1rem;
+}
+.hero .lead {
+  margin-inline: auto;
 }
 .tagline {
   color: var(--violet);

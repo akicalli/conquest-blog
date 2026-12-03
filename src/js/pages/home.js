@@ -18,6 +18,7 @@ export default function home(main) {
       <div class="hero-actions">
         <a class="btn" href="/post.html?slug=year-1">Begin the Journey</a>
         <a class="btn btn-ghost" href="/about.html">Meet the Hunter</a>
+        <a class="btn btn-ghost" href="/sanctuary.html">Enter the Sanctuary</a>
       </div>
     </section>
 
