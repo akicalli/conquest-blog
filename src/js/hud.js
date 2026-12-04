@@ -68,6 +68,7 @@ function renderPanel() {
     <div class="hud-actions">
       <button class="btn btn-ghost" type="button" data-act="export">Export save</button>
       <button class="btn btn-ghost" type="button" data-act="import">Import save</button>
+      <button class="btn btn-ghost" type="button" data-act="replay">Replay intro</button>
       <button class="btn btn-ghost" type="button" data-act="reset">Reset</button>
       <input id="hud-file" type="file" accept=".json,application/json" hidden />
     </div>
@@ -117,6 +118,10 @@ export function initHud(header) {
       statusMsg = 'Save exported.'
     } else if (act === 'import') {
       panel.querySelector('#hud-file').click()
+      return
+    } else if (act === 'replay') {
+      setOpen(false)
+      import('./intro.js').then((m) => m.playIntro())
       return
     } else if (act === 'reset') {
       if (!confirm('Reset all progress? This cannot be undone.')) return

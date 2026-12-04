@@ -1,6 +1,7 @@
 import { site, stats } from '../../data/site.js'
 import { posts } from '../../data/posts.js'
 import { postCard } from '../utils.js'
+import { maybeStartIntro, playIntro } from '../intro.js'
 
 export default function home(main) {
   const cards = (category) =>
@@ -20,6 +21,7 @@ export default function home(main) {
         <a class="btn btn-ghost" href="/about.html">Meet the Hunter</a>
         <a class="btn btn-ghost" href="/sanctuary.html">Enter the Sanctuary</a>
       </div>
+      <p class="replay"><button class="link-btn" type="button" id="replay-intro">Replay intro</button></p>
     </section>
 
     <section class="stats" aria-label="Quick stats">
@@ -35,4 +37,7 @@ export default function home(main) {
       <h2>On the Job</h2>
       <div class="grid">${cards('ojt')}</div>
     </section>`
+
+  main.querySelector('#replay-intro').addEventListener('click', playIntro)
+  maybeStartIntro() // plays only on a visitor's first visit
 }
