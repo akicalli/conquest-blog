@@ -3,6 +3,7 @@ import '../styles/variables.css'
 import '../styles/base.css'
 import '../styles/components.css'
 import '../styles/hud.css'
+import '../styles/holo.css'
 import { renderLayout } from './layout.js'
 
 renderLayout()

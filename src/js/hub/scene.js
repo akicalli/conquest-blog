@@ -5,11 +5,11 @@ import { esc } from '../utils.js'
 // ---- Station artwork (drawn around the cell centre, floor level = 0) ----
 const throne = () => `
   <ellipse class="aura" cx="0" cy="-72" rx="64" ry="74"/>
-  ${cuboid({ w: 1.7, d: 1.7, h: 10, c: '#2d2866' })}
-  ${cuboid({ w: 0.8, d: 0.18, h: 76, y: -0.31, z: 10, c: '#5b3fd1' })}
-  ${cuboid({ w: 0.8, d: 0.8, h: 24, z: 10, c: '#5b3fd1' })}
-  ${cuboid({ w: 0.14, d: 0.7, h: 20, x: -0.45, z: 34, c: '#4a33ad' })}
-  ${cuboid({ w: 0.14, d: 0.7, h: 20, x: 0.45, z: 34, c: '#4a33ad' })}
+  ${cuboid({ w: 1.7, d: 1.7, h: 10, c: '#254f69' })}
+  ${cuboid({ w: 0.8, d: 0.18, h: 76, y: -0.31, z: 10, c: '#3889d8' })}
+  ${cuboid({ w: 0.8, d: 0.8, h: 24, z: 10, c: '#3889d8' })}
+  ${cuboid({ w: 0.14, d: 0.7, h: 20, x: -0.45, z: 34, c: '#2d72b3' })}
+  ${cuboid({ w: 0.14, d: 0.7, h: 20, x: 0.45, z: 34, c: '#2d72b3' })}
   <polygon class="gem" points="${P(0, -0.2, 100)} ${P(0.12, -0.2, 88)} ${P(0, -0.2, 78)} ${P(-0.12, -0.2, 88)}"/>`
 
 const archive = () => {
@@ -21,7 +21,7 @@ const archive = () => {
     )
     .join('')
   return `
-  ${cuboid({ w: 1.15, d: 0.6, h: 108, c: '#3a2d78' })}
+  ${cuboid({ w: 1.15, d: 0.6, h: 108, c: '#29557c' })}
   ${books}
   ${quadR(0.575, -0.22, 0.22, 20, 60, 'lamp')}
   <circle class="orb" cx="${P(0, 0, 124).split(',')[0]}" cy="${P(0, 0, 124).split(',')[1]}" r="9"/>`
@@ -36,28 +36,28 @@ const training = () => `
   <polygon class="blade" points="${P(0.62, 0.58, 34)} ${P(0.62, 0.58, 74)} ${P(0.62, 0.52, 34)}"/>`
 
 const forge = () => `
-  ${cuboid({ w: 0.3, d: 0.3, h: 44, z: 58, x: -0.24, y: -0.16, c: '#2e2740' })}
-  ${cuboid({ w: 1, d: 0.85, h: 58, y: -0.05, c: '#40354f' })}
+  ${cuboid({ w: 0.3, d: 0.3, h: 44, z: 58, x: -0.24, y: -0.16, c: '#263141' })}
+  ${cuboid({ w: 1, d: 0.85, h: 58, y: -0.05, c: '#343c50' })}
   ${quadL(-0.32, 0.32, 0.375, 6, 36, 'mouth')}
   <polygon class="flame" points="${P(-0.2, 0.38, 8)} ${P(-0.08, 0.38, 36)} ${P(0, 0.38, 20)} ${P(0.1, 0.38, 42)} ${P(0.2, 0.38, 8)}"/>
-  ${cuboid({ w: 0.55, d: 0.32, h: 22, x: 0.1, y: 0.78, c: '#55506b' })}
-  ${cuboid({ w: 0.34, d: 0.18, h: 8, z: 22, x: 0.18, y: 0.78, c: '#6a6585' })}
+  ${cuboid({ w: 0.55, d: 0.32, h: 22, x: 0.1, y: 0.78, c: '#4f5e6c' })}
+  ${cuboid({ w: 0.34, d: 0.18, h: 8, z: 22, x: 0.18, y: 0.78, c: '#637787' })}
   <circle class="ember e1" cx="-4" cy="-30" r="2.4"/><circle class="ember e2" cx="8" cy="-34" r="2"/>
   <circle class="ember e3" cx="-12" cy="-28" r="1.8"/><circle class="ember e4" cx="14" cy="-30" r="2.2"/>
   <circle class="ember e5" cx="2" cy="-36" r="1.6"/>`
 
 const gate = () => `
-  ${cuboid({ w: 0.3, d: 0.3, h: 106, y: -0.62, c: '#3b3476' })}
+  ${cuboid({ w: 0.3, d: 0.3, h: 106, y: -0.62, c: '#315c79' })}
   ${quadR(0.17, -0.46, 0.46, 0, 100, 'portal')}
   <polygon class="portal-ring r1" points="${P(0.17, -0.34, 12)} ${P(0.17, 0.34, 12)} ${P(0.17, 0.34, 88)} ${P(0.17, -0.34, 88)}"/>
   <polygon class="portal-ring r2" points="${P(0.17, -0.22, 26)} ${P(0.17, 0.22, 26)} ${P(0.17, 0.22, 72)} ${P(0.17, -0.22, 72)}"/>
-  ${cuboid({ w: 0.3, d: 0.3, h: 106, y: 0.62, c: '#3b3476' })}
-  ${cuboid({ w: 0.3, d: 1.54, h: 20, z: 106, c: '#4a3fa0' })}`
+  ${cuboid({ w: 0.3, d: 0.3, h: 106, y: 0.62, c: '#315c79' })}
+  ${cuboid({ w: 0.3, d: 1.54, h: 20, z: 106, c: '#3a79a5' })}`
 
 const monument = () => `
   <ellipse class="aura" cx="0" cy="-84" rx="40" ry="94"/>
-  ${cuboid({ w: 0.95, d: 0.95, h: 12, c: '#2d2866' })}
-  ${cuboid({ w: 0.44, d: 0.44, h: 112, z: 12, c: '#3f3a88' })}
+  ${cuboid({ w: 0.95, d: 0.95, h: 12, c: '#254f69' })}
+  ${cuboid({ w: 0.44, d: 0.44, h: 112, z: 12, c: '#366d8c' })}
   <polygon class="tip-l" points="${P(-0.22, 0.22, 124)} ${P(0.22, 0.22, 124)} ${P(0, 0, 160)}"/>
   <polygon class="tip-r" points="${P(0.22, 0.22, 124)} ${P(0.22, -0.22, 124)} ${P(0, 0, 160)}"/>
   ${quadR(0.222, -0.06, 0.06, 28, 104, 'rune')}
@@ -173,11 +173,11 @@ function beamMarkup() {
 export function sceneMarkup() {
   return `
     <defs>
-      <linearGradient id="g-wall-r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1647"/><stop offset="1" stop-color="#241d5c"/></linearGradient>
-      <linearGradient id="g-wall-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#15123a"/><stop offset="1" stop-color="#1d1850"/></linearGradient>
-      <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a22"/><stop offset="1" stop-color="#2a1a63"/></linearGradient>
-      <linearGradient id="g-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8ff" stop-opacity="0.2"/><stop offset="1" stop-color="#9fb8ff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="g-portal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+      <linearGradient id="g-wall-r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#143549"/><stop offset="1" stop-color="#1a435f"/></linearGradient>
+      <linearGradient id="g-wall-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#102b3c"/><stop offset="1" stop-color="#153b53"/></linearGradient>
+      <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#091b23"/><stop offset="1" stop-color="#163d67"/></linearGradient>
+      <linearGradient id="g-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity="0.2"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g-portal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee7ff"/><stop offset="1" stop-color="#2d8cff"/></linearGradient>
     </defs>
     <g class="wall-layer">${wallsMarkup()}</g>
     <g class="floor-layer">${floorMarkup()}</g>

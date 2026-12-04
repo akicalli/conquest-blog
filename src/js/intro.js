@@ -38,7 +38,7 @@ function buildScenes() {
 
   return [
     { type: 'text', kicker: '[ SYSTEM ]', title: 'A new Hunter has been detected.' },
-    { type: 'hero', kicker: 'Hunter identified', title: site.author, lines: ['BS Computer Science', 'AISAT College of Dasmariñas'] },
+    { type: 'hero', ms: 5600, kicker: 'Hunter identified', title: site.author, lines: ['BS Computer Science', 'AISAT College of Dasmariñas'] },
     ...years,
     { type: 'text', kicker: 'OJT', title: `${ojt['Total hours']} hours`, lines: [ojt.Company, ojt.Dates] },
     { type: 'final', kicker: 'Chapter unlocked', title: site.title, lines: [site.tagline] },
@@ -48,7 +48,12 @@ function buildScenes() {
 function sceneHtml(scene) {
   const image =
     scene.type === 'hero'
-      ? '<img class="intro-portrait" src="/assets/intro/protagonist.webp" alt="Anime-style portrait of Dave" width="520" height="595" />'
+      ? `<div class="flip" role="img" aria-label="A card that flips from an anime-style portrait to a real photo of Dave">
+           <div class="flip-inner">
+             <img class="flip-face flip-front" src="/assets/about/dave-anime.webp" alt="" width="560" height="679" />
+             <img class="flip-face flip-back" src="/assets/about/dave-real.webp" alt="" width="560" height="679" />
+           </div>
+         </div>`
       : ''
   const lines = (scene.lines || []).map((l) => `<p class="intro-line">${esc(l)}</p>`).join('')
   const actions =
@@ -77,6 +82,7 @@ export function playIntro() {
   const opener = document.activeElement
   let index = 0
   let timer = null
+  let flipTimer = null
 
   const root = document.createElement('div')
   root.className = 'intro'
@@ -106,12 +112,15 @@ export function playIntro() {
     clearTimeout(timer)
     // No auto-advance for reduced motion, or on the final scene (it holds the buttons).
     if (prefersReducedMotion() || index === last) return
-    timer = setTimeout(() => show(index + 1), SCENE_MS)
+    timer = setTimeout(() => show(index + 1), scenes[index].ms || SCENE_MS)
   }
 
   function show(n) {
     index = Math.max(0, Math.min(last, n))
     stage.innerHTML = sceneHtml(scenes[index])
+    clearTimeout(flipTimer)
+    // The hero scene flips the anime portrait over to the real photo after a moment.
+    if (scenes[index].type === 'hero') flipTimer = setTimeout(flipCard, 1500)
     dots.forEach((d, k) => d.classList.toggle('on', k <= index))
     back.disabled = index === 0
     next.hidden = index === last
@@ -119,8 +128,20 @@ export function playIntro() {
     schedule()
   }
 
+  function flipCard() {
+    const card = stage.querySelector('.flip')
+    if (!card) return
+    card.classList.add('flipped')
+    const kicker = stage.querySelector('.intro-kicker')
+    if (kicker) {
+      kicker.textContent = 'Identity verified'
+      kicker.classList.add('verified')
+    }
+  }
+
   function close() {
     clearTimeout(timer)
+    clearTimeout(flipTimer)
     markSeen()
     document.removeEventListener('keydown', onKey, true)
     root.remove()
@@ -158,6 +179,8 @@ export function playIntro() {
     if (act === 'skip' || act === 'close') return close()
     if (act === 'next') return show(index + 1)
     if (act === 'back') return show(index - 1)
+    const card = e.target.closest('.flip')
+    if (card) return card.classList.toggle('flipped') // tap the card to flip it by hand
     const link = e.target.closest('a')
     if (link) {
       markSeen()

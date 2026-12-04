@@ -9,7 +9,7 @@ body.intro-open {
   z-index: 200;
   display: grid;
   grid-template-rows: 1fr auto;
-  background: radial-gradient(900px 520px at 50% 34%, rgba(139, 92, 246, 0.3), transparent), #05050d;
+  background: radial-gradient(900px 520px at 50% 34%, rgba(45, 140, 255, 0.3), transparent), #020610;
   color: var(--text);
   overflow: hidden;
 }
@@ -41,7 +41,7 @@ body.intro-open {
   top: max(1rem, env(safe-area-inset-top));
   right: 1rem;
   z-index: 2;
-  background: rgba(7, 7, 15, 0.6);
+  background: rgba(3, 8, 18, 0.6);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -51,7 +51,7 @@ body.intro-open {
   cursor: pointer;
 }
 .intro-skip:hover {
-  border-color: var(--violet);
+  border-color: var(--primary);
 }
 
 .intro-stage {
@@ -78,7 +78,7 @@ body.intro-open {
 
 .intro-kicker {
   font-family: monospace;
-  color: var(--blue);
+  color: var(--accent);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   font-size: 0.85rem;
@@ -87,7 +87,7 @@ body.intro-open {
 .intro-title {
   font-size: clamp(1.9rem, 7vw, 3.4rem);
   margin: 0 0 0.6rem;
-  text-shadow: 0 0 24px rgba(139, 92, 246, 0.7);
+  text-shadow: 0 0 24px rgba(45, 140, 255, 0.7);
 }
 .intro-line {
   color: var(--muted);
@@ -95,32 +95,13 @@ body.intro-open {
   margin: 0 0 0.3rem;
 }
 .intro-final .intro-title {
-  background: linear-gradient(90deg, var(--text), var(--violet));
+  background: linear-gradient(90deg, var(--text), var(--primary));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   text-shadow: none;
 }
 
-.intro-portrait {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: min(70vw, 300px);
-  max-height: 40vh;
-  margin: 0 auto 1rem;
-  filter: drop-shadow(0 0 26px rgba(139, 92, 246, 0.65));
-  animation: hero-pulse 3.2s ease-in-out infinite;
-}
-@keyframes hero-pulse {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 16px rgba(139, 92, 246, 0.45));
-  }
-  50% {
-    filter: drop-shadow(0 0 34px rgba(56, 189, 248, 0.7));
-  }
-}
 
 .intro-actions {
   display: flex;
@@ -158,7 +139,7 @@ body.intro-open {
   background: var(--surface-2);
 }
 .intro-dots i.on {
-  background: var(--blue);
+  background: var(--accent);
 }
 
 /* Short screens (phones in landscape): portrait on the left, text on the right */
@@ -174,9 +155,9 @@ body.intro-open {
     text-align: left;
     max-width: 46rem;
   }
-  .intro-portrait {
+  .flip {
     grid-row: 1 / span 4;
-    max-height: 52vh;
+    width: min(42vh, 190px);
     margin: 0;
   }
 }
@@ -197,4 +178,55 @@ body.intro-open {
 }
 .link-btn:hover {
   color: var(--text);
+}
+
+/* ---------- Anime to real flip card ---------- */
+.flip {
+  position: relative;
+  width: min(58vw, 250px);
+  aspect-ratio: 5 / 6;
+  margin: 0 auto 1rem;
+  perspective: 900px;
+  cursor: pointer;
+}
+.flip-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.flip.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 26px rgba(45, 140, 255, 0.6), inset 0 0 22px rgba(94, 231, 255, 0.25);
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+.flip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(94, 231, 255, 0.28), transparent) 0 -40% / 100% 40% no-repeat;
+  animation: card-scan 2.6s linear infinite;
+}
+@keyframes card-scan {
+  to { background-position: 0 140%; }
+}
+.intro-kicker.verified {
+  color: #8ff0ff;
+  text-shadow: 0 0 12px #5ee7ff;
+  animation: intro-in 0.5s ease both;
 }

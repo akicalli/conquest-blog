@@ -1,4 +1,4 @@
-// The walking character: a chibi body drawn in code with your anime head on top.
+// The walking character: a "Shadow Hunter" chibi drawn entirely in code (hair, glowing eyes, coat, shadow wisps).
 // Handles pathfinding on the grid, step animation, facing direction and the reduced-motion jump.
 import { N, toScreen } from './iso.js'
 import { STATIONS } from './scene.js'
@@ -70,20 +70,31 @@ export function nearestWalkable(cell) {
 
 const markup = `
   <g class="hunter-flip">
-    <ellipse class="h-ring" cx="0" cy="0" rx="30" ry="13"/>
+    <ellipse class="h-ring" cx="0" cy="0" rx="31" ry="13"/>
+    <ellipse class="h-ring2" cx="0" cy="0" rx="21" ry="8.5"/>
     <ellipse class="h-shadow" cx="0" cy="2" rx="19" ry="7.5"/>
-    <g class="h-body">
-      <g class="leg leg-l"><rect x="-10" y="-32" width="9" height="30" rx="4.5" fill="#1c1a3c"/><rect x="-11" y="-8" width="12" height="8" rx="4" fill="#6d4bd8"/></g>
-      <g class="leg leg-r"><rect x="1" y="-32" width="9" height="30" rx="4.5" fill="#1c1a3c"/><rect x="0" y="-8" width="12" height="8" rx="4" fill="#6d4bd8"/></g>
-      <g class="arm arm-l"><rect x="-23" y="-64" width="9" height="28" rx="4.5" fill="#2b2160"/><circle cx="-18.5" cy="-35" r="5" fill="#d3935f"/></g>
-      <path d="M-15,-66 L15,-66 L17,-30 L-17,-30 Z" fill="#2b2160"/>
-      <path d="M-15,-66 L0,-52 L15,-66" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round"/>
-      <rect x="-17" y="-40" width="34" height="5" fill="#8b5cf6"/>
-      <g class="arm arm-r"><rect x="14" y="-64" width="9" height="28" rx="4.5" fill="#2b2160"/><circle cx="18.5" cy="-35" r="5" fill="#d3935f"/></g>
-      <rect x="-5" y="-72" width="10" height="9" fill="#d3935f"/>
-      <image class="h-head" href="/assets/hub/hunter-head.webp" x="-33" y="-130" width="66" height="61"/>
+    <g class="wisps">
+      <path class="wisp w1" d="M-16,-4 C-27,-22 -12,-34 -19,-54 C-8,-40 -6,-22 -10,-4 Z"/>
+      <path class="wisp w2" d="M16,-4 C27,-22 12,-34 19,-54 C8,-40 6,-22 10,-4 Z"/>
+      <path class="wisp w3" d="M0,-6 C-7,-24 7,-36 0,-60 C11,-40 8,-24 4,-6 Z"/>
     </g>
-    <g class="bubble"><rect x="-44" y="-168" width="88" height="24" rx="12"/><path d="M-6,-144 h12 l-6,9 z"/><text x="0" y="-151" text-anchor="middle">Move me!</text></g>
+    <g class="h-body">
+      <g class="leg leg-l"><rect x="-10" y="-34" width="9" height="32" rx="4.5" fill="#0a1330"/><rect x="-11" y="-9" width="12" height="9" rx="4" fill="#050b1f" stroke="#2d8cff" stroke-width="1.2"/></g>
+      <g class="leg leg-r"><rect x="1" y="-34" width="9" height="32" rx="4.5" fill="#0a1330"/><rect x="0" y="-9" width="12" height="9" rx="4" fill="#050b1f" stroke="#2d8cff" stroke-width="1.2"/></g>
+      <g class="arm arm-l"><rect x="-25" y="-68" width="10" height="30" rx="5" fill="#0d1a3d" stroke="#1f5fc0" stroke-width="1"/><circle cx="-20" cy="-37" r="5" fill="#060c20"/></g>
+      <path d="M-18,-72 L18,-72 L22,-26 L9,-22 L0,-29 L-9,-22 L-22,-26 Z" fill="#0d1a3d" stroke="#2d8cff" stroke-width="1.6" stroke-linejoin="round"/>
+      <path class="emblem" d="M0,-60 l5.5,3.2 v6.4 l-5.5,3.2 l-5.5,-3.2 v-6.4 z" fill="none" stroke="#5ee7ff" stroke-width="1.6"/>
+      <rect x="-19" y="-42" width="38" height="4" fill="#1f5fc0"/>
+      <path d="M-18,-72 L-10,-80 L0,-70 L10,-80 L18,-72 L12,-63 L0,-57 L-12,-63 Z" fill="#081230" stroke="#5ee7ff" stroke-width="1.4" stroke-linejoin="round"/>
+      <g class="arm arm-r"><rect x="15" y="-68" width="10" height="30" rx="5" fill="#0d1a3d" stroke="#1f5fc0" stroke-width="1"/><circle cx="20" cy="-37" r="5" fill="#060c20"/></g>
+      <rect x="-5" y="-82" width="10" height="9" fill="#c98e63"/>
+      <circle cx="0" cy="-100" r="24" fill="#d9a074"/>
+      <path d="M-24,-98 A24,24 0 0 0 24,-98 Q0,-84 -24,-98 Z" fill="rgba(60,20,10,0.16)"/>
+      <path class="hair" d="M-26,-98 C-28,-116 -18,-126 -8,-124 L-12,-138 L-2,-128 L2,-142 L6,-128 L16,-136 L13,-122 C24,-120 30,-110 26,-98 L21,-97 L16,-108 L9,-97 L2,-108 L-5,-97 L-12,-108 L-19,-97 Z" fill="#04071a" stroke="#2d8cff" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M-14,-102.5 L-4,-99 M14,-102.5 L4,-99" stroke="#04071a" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse class="eye" cx="-8.5" cy="-93" rx="3.6" ry="4.8"/><ellipse class="eye" cx="8.5" cy="-93" rx="3.6" ry="4.8"/>
+    </g>
+    <g class="bubble"><rect x="-44" y="-182" width="88" height="24" rx="3"/><path d="M-6,-158 h12 l-6,9 z"/><text x="0" y="-165" text-anchor="middle">Move me!</text></g>
   </g>`
 
 export function createHunter({ layer, start, onStep, onArrive }) {

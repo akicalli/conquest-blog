@@ -6,7 +6,7 @@
 .hub-head h1 {
   font-size: clamp(1.8rem, 5vw, 2.6rem);
   margin-bottom: 0.2rem;
-  background: linear-gradient(90deg, var(--text), var(--violet));
+  background: linear-gradient(90deg, var(--text), var(--primary));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -21,7 +21,7 @@
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--glow);
-  background: radial-gradient(900px 520px at 50% 30%, rgba(139, 92, 246, 0.2), transparent), #06060f;
+  background: radial-gradient(900px 520px at 50% 30%, rgba(45, 140, 255, 0.2), transparent), #02060f;
   transition: opacity 0.24s ease, transform 0.24s ease;
 }
 .hub-stage.leaving {
@@ -51,8 +51,8 @@
   outline: none;
 }
 .hub-stage:has(.hub-svg:focus-visible) {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 2px var(--blue), var(--glow);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), var(--glow);
 }
 
 .hub-bar {
@@ -64,7 +64,7 @@
   min-height: 4.25rem;
   padding: 0.75rem 1rem;
   border-top: 1px solid var(--border);
-  background: rgba(13, 13, 28, 0.85);
+  background: rgba(5, 14, 28, 0.85);
 }
 .hub-hint {
   margin: 0;
@@ -112,17 +112,17 @@
   fill: url(#g-wall-l);
 }
 .hub-svg .trim {
-  fill: #2d2866;
+  fill: #254f69;
 }
 .hub-svg .trim.top {
-  fill: #3a3182;
+  fill: #2d6186;
 }
 .hub-svg .window-sky {
   fill: url(#g-sky);
 }
 .hub-svg .moon {
-  fill: #e3e8ff;
-  filter: drop-shadow(0 0 6px rgba(190, 210, 255, 0.8));
+  fill: #dff3ff;
+  filter: drop-shadow(0 0 6px rgba(170, 225, 255, 0.8));
 }
 .hub-svg .star {
   fill: #fff;
@@ -138,18 +138,18 @@
 }
 .hub-svg .window-frame {
   fill: none;
-  stroke: #4a3fa0;
+  stroke: #3a79a5;
   stroke-width: 5;
 }
 .hub-svg .window-bar {
-  stroke: #4a3fa0;
+  stroke: #3a79a5;
   stroke-width: 3;
 }
 .hub-svg .sill {
-  fill: #3a3182;
+  fill: #2d6186;
 }
 .hub-svg .torch-bracket {
-  fill: #4a3fa0;
+  fill: #3a79a5;
 }
 .hub-svg .torch-flame {
   fill: #fb923c;
@@ -167,48 +167,48 @@
   70% { transform: scale(1.08, 0.94); opacity: 0.9; }
 }
 .hub-svg .banner {
-  fill: #4b2fb3;
-  stroke: #8b5cf6;
+  fill: #286fba;
+  stroke: #2d8cff;
   stroke-width: 2;
 }
 .hub-svg .banner-tail {
-  fill: #4b2fb3;
+  fill: #286fba;
 }
 .hub-svg .banner-text {
-  fill: #e8e8f6;
+  fill: #e6f4ff;
   font: 700 10px var(--font-head);
   letter-spacing: 0.18em;
 }
 .hub-svg .banner-text.big {
   font-size: 13px;
   letter-spacing: 0.08em;
-  fill: #38bdf8;
+  fill: #5ee7ff;
 }
 .hub-svg .banner-rule {
-  fill: #8b5cf6;
+  fill: #2d8cff;
 }
 
-.hub-svg .slab-l { fill: #0d0b26; }
-.hub-svg .slab-r { fill: #090820; }
-.hub-svg .tile { stroke: rgba(139, 92, 246, 0.16); stroke-width: 1; }
-.hub-svg .tile.t0 { fill: #1b1844; }
-.hub-svg .tile.t1 { fill: #211d52; }
-.hub-svg .tile.edge { fill: #15123a; }
+.hub-svg .slab-l { fill: #0a1c27; }
+.hub-svg .slab-r { fill: #071821; }
+.hub-svg .tile { stroke: rgba(45, 140, 255, 0.16); stroke-width: 1; }
+.hub-svg .tile.t0 { fill: #163446; }
+.hub-svg .tile.t1 { fill: #1a3f55; }
+.hub-svg .tile.edge { fill: #102b3c; }
 .hub-svg .floor-edge {
   fill: none;
-  stroke: rgba(139, 92, 246, 0.55);
+  stroke: rgba(45, 140, 255, 0.55);
   stroke-width: 2;
 }
 .hub-svg .rune-ring {
   fill: none;
-  stroke: var(--violet);
+  stroke: var(--primary);
   stroke-opacity: calc(0.25 + var(--aura, 0.12));
   stroke-width: 2;
   stroke-dasharray: 10 14;
   animation: ring-run 18s linear infinite;
 }
 .hub-svg .rune-ring.inner {
-  stroke: var(--blue);
+  stroke: var(--accent);
   stroke-dasharray: 4 10;
   animation-direction: reverse;
 }
@@ -220,8 +220,8 @@
   cursor: pointer;
 }
 .hub-svg .tile-hover {
-  fill: rgba(56, 189, 248, 0.22);
-  stroke: var(--blue);
+  fill: rgba(94, 231, 255, 0.22);
+  stroke: var(--accent);
   stroke-width: 1.5;
   pointer-events: none;
 }
@@ -242,7 +242,7 @@
   transition: transform 0.6s ease-out;
 }
 .hub-svg .mote {
-  fill: #cfe0ff;
+  fill: #cfeaff;
   opacity: 0.6;
   animation: mote 7s ease-in-out infinite;
 }
@@ -256,7 +256,7 @@
 /* Click ripple and footstep puff */
 .hub-svg .ripple {
   fill: none;
-  stroke: var(--blue);
+  stroke: var(--accent);
   stroke-width: 2;
   pointer-events: none;
   animation: ripple 0.8s ease-out forwards;
@@ -271,7 +271,7 @@
   transform-origin: center;
 }
 .hub-svg .puff {
-  fill: rgba(200, 190, 255, 0.5);
+  fill: rgba(150, 225, 255, 0.5);
   pointer-events: none;
   animation: puff 0.6s ease-out forwards;
 }
@@ -295,10 +295,10 @@
 .hub-svg .station:focus-visible .lift,
 .hub-svg .station.is-near .lift {
   transform: translateY(-6px);
-  filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.85));
+  filter: drop-shadow(0 0 12px rgba(45, 140, 255, 0.85));
 }
 .hub-svg .station:focus-visible .hit {
-  stroke: var(--blue);
+  stroke: var(--accent);
   stroke-width: 2;
   stroke-dasharray: 6 4;
 }
@@ -315,7 +315,7 @@
   transition: opacity 0.2s;
 }
 .hub-svg .label rect {
-  fill: rgba(7, 7, 15, 0.82);
+  fill: rgba(3, 8, 18, 0.82);
   stroke: var(--border);
 }
 .hub-svg .label text {
@@ -326,11 +326,11 @@
   opacity: 1;
 }
 .hub-svg .label.on rect {
-  stroke: var(--blue);
-  fill: rgba(20, 16, 54, 0.95);
+  stroke: var(--accent);
+  fill: rgba(6, 22, 48, 0.95);
 }
 .hub-svg .aura {
-  fill: var(--violet);
+  fill: var(--primary);
   opacity: calc(var(--aura, 0.12) * 0.7);
   pointer-events: none;
   animation: breathe 4s ease-in-out infinite;
@@ -342,31 +342,31 @@
   50% { transform: scale(1.06); }
 }
 .hub-svg .gem {
-  fill: #38bdf8;
-  filter: drop-shadow(0 0 8px #38bdf8);
+  fill: #5ee7ff;
+  filter: drop-shadow(0 0 8px #5ee7ff);
   animation: bob 2.6s ease-in-out infinite;
 }
 @keyframes bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
-.hub-svg .book.b0 { fill: #8b5cf6; }
-.hub-svg .book.b1 { fill: #38bdf8; }
-.hub-svg .book.b2 { fill: #c084fc; }
-.hub-svg .book.b3 { fill: #6366f1; }
+.hub-svg .book.b0 { fill: #2d8cff; }
+.hub-svg .book.b1 { fill: #5ee7ff; }
+.hub-svg .book.b2 { fill: #7dd3fc; }
+.hub-svg .book.b3 { fill: #3b82f6; }
 .hub-svg .lamp {
   fill: #fbbf24;
   opacity: 0.9;
   animation: breathe 3s ease-in-out infinite;
 }
 .hub-svg .orb {
-  fill: #38bdf8;
-  filter: drop-shadow(0 0 8px #38bdf8);
+  fill: #5ee7ff;
+  filter: drop-shadow(0 0 8px #5ee7ff);
   animation: bob 3s ease-in-out infinite;
 }
 .hub-svg .mat {
-  fill: #2a2457;
-  stroke: rgba(139, 92, 246, 0.5);
+  fill: #21425a;
+  stroke: rgba(45, 140, 255, 0.5);
 }
 .hub-svg .dummy-head {
   fill: #b98a5a;
@@ -424,23 +424,23 @@
   0%, 100% { transform: scale(0.82); opacity: 0.2; }
   50% { transform: scale(1.04); opacity: 0.9; }
 }
-.hub-svg .tip-l { fill: #4f48a8; }
-.hub-svg .tip-r { fill: #2c2870; }
+.hub-svg .tip-l { fill: #4385ad; }
+.hub-svg .tip-r { fill: #245774; }
 .hub-svg .rune {
-  fill: #38bdf8;
-  filter: drop-shadow(0 0 6px #38bdf8);
+  fill: #5ee7ff;
+  filter: drop-shadow(0 0 6px #5ee7ff);
   animation: glowpulse 2.2s ease-in-out infinite;
 }
 
 /* ---------- Shadow soldiers ---------- */
 .hub-svg .soldier .s-body path,
 .hub-svg .soldier .s-body circle {
-  fill: #14143a;
-  stroke: var(--violet);
+  fill: #122f3c;
+  stroke: var(--primary);
   stroke-width: 1.4;
 }
 .hub-svg .soldier .s-body .s-eye {
-  fill: var(--blue);
+  fill: var(--accent);
   stroke: none;
 }
 .hub-svg .soldier .s-body {
@@ -457,7 +457,7 @@
 }
 .hub-svg .soldier-slot polygon {
   fill: none;
-  stroke: rgba(139, 92, 246, 0.35);
+  stroke: rgba(45, 140, 255, 0.35);
   stroke-dasharray: 4 4;
 }
 
@@ -470,7 +470,7 @@
 }
 .hub-svg .h-ring {
   fill: none;
-  stroke: var(--violet);
+  stroke: var(--primary);
   stroke-width: 2;
   animation: ring-pulse 2.4s ease-in-out infinite;
   transform-box: fill-box;
@@ -489,9 +489,6 @@
 @keyframes idle-bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-2.5px); }
-}
-.hub-svg .h-head {
-  filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.6));
 }
 .hub-svg .leg,
 .hub-svg .arm {
@@ -526,8 +523,8 @@
 }
 .hub-svg .bubble rect,
 .hub-svg .bubble path {
-  fill: rgba(7, 7, 15, 0.88);
-  stroke: var(--violet);
+  fill: rgba(3, 8, 18, 0.88);
+  stroke: var(--primary);
 }
 .hub-svg .bubble text {
   fill: var(--text);
@@ -554,4 +551,73 @@
     bottom: 0;
     z-index: 5;
   }
+}
+
+/* ---------- Shadow Hunter (the walking character) ---------- */
+.hub-svg .eye {
+  fill: #8ff0ff;
+  filter: drop-shadow(0 0 4px #5ee7ff) drop-shadow(0 0 8px #2d8cff);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.12); }
+}
+.hub-svg .emblem {
+  filter: drop-shadow(0 0 4px #5ee7ff);
+  animation: glowpulse 2s ease-in-out infinite;
+}
+.hub-svg .hair {
+  filter: drop-shadow(0 0 3px rgba(45, 140, 255, 0.8));
+}
+.hub-svg .wisp {
+  fill: rgba(45, 140, 255, 0.5);
+  filter: drop-shadow(0 0 6px rgba(45, 140, 255, 0.9));
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wisp 1.8s ease-in-out infinite;
+}
+.hub-svg .wisp.w2 { animation-delay: -0.6s; }
+.hub-svg .wisp.w3 { animation-delay: -1.2s; }
+@keyframes wisp {
+  0%, 100% { transform: scale(1, 1); opacity: 0.5; }
+  50% { transform: scale(0.85, 1.2); opacity: 0.95; }
+}
+.hub-svg .h-ring2 {
+  fill: none;
+  stroke: rgba(94, 231, 255, 0.7);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  animation: ring-run 6s linear infinite;
+}
+
+/* ---------- Holographic scene ---------- */
+.hub-svg .tile {
+  stroke: rgba(94, 231, 255, 0.22);
+}
+.hub-svg .floor-edge {
+  stroke: #5ee7ff;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 6px #2d8cff);
+}
+.hub-svg .trim.top {
+  fill: #1f6fd0;
+  filter: drop-shadow(0 0 6px #2d8cff);
+}
+.hub-svg .cub polygon {
+  stroke: rgba(94, 231, 255, 0.3);
+}
+.hub-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(94, 231, 255, 0.12), transparent) 0 -140px / 100% 140px no-repeat;
+  animation: holo-sweep 7s linear infinite;
+}
+@keyframes holo-sweep {
+  to { background-position: 0 calc(100% + 140px); }
 }

@@ -1,17 +1,18 @@
-/* Design tokens: change a color or size here and the whole site updates. */
+/* Design tokens: change a colour or size here and the whole site updates.
+   The look is a holographic blue "System" window: deep navy panels, electric blue lines, cyan highlights. */
 :root {
-  --bg: #07070f;
-  --bg-soft: #0d0d1c;
-  --surface: #12122a;
-  --surface-2: #1a1a38;
-  --border: #2a2a55;
-  --text: #e8e8f6;
-  --muted: #9a9ac0;
-  --violet: #8b5cf6;
-  --blue: #38bdf8;
-  --glow: 0 0 24px rgba(139, 92, 246, 0.35);
+  --bg: #030812;
+  --bg-soft: #06101f;
+  --surface: #08172b;
+  --surface-2: #0d2540;
+  --border: #17487a;
+  --text: #e6f4ff;
+  --muted: #8fb3d6;
+  --primary: #2d8cff; /* electric blue: lines, buttons, glows */
+  --accent: #5ee7ff; /* cyan: highlights and small text */
+  --glow: 0 0 24px rgba(45, 140, 255, 0.45);
 
-  --radius: 14px;
+  --radius: 6px;
   --maxw: 1100px;
   --gap: 1.25rem;
   --header-h: 64px;

@@ -12,7 +12,7 @@
   aspect-ratio: 5 / 6;
   border-radius: var(--radius);
   overflow: hidden;
-  border: 2px solid var(--violet);
+  border: 2px solid var(--primary);
   box-shadow: var(--glow);
   background: var(--surface);
 }

@@ -3,7 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(7, 7, 15, 0.85);
+  background: rgba(3, 8, 18, 0.85);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -24,7 +24,7 @@
   color: var(--text);
 }
 .brand span {
-  color: var(--violet);
+  color: var(--primary);
 }
 .brand:hover {
   text-decoration: none;
@@ -101,13 +101,13 @@
   text-align: center;
 }
 .eyebrow {
-  color: var(--blue);
+  color: var(--accent);
   font-family: monospace;
   letter-spacing: 0.1em;
   font-size: 0.85rem;
 }
 .hero h1 {
-  background: linear-gradient(90deg, var(--text), var(--violet));
+  background: linear-gradient(90deg, var(--text), var(--primary));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -121,7 +121,7 @@
   margin-inline: auto;
 }
 .tagline {
-  color: var(--violet);
+  color: var(--primary);
   font-style: italic;
 }
 .hero-actions {
@@ -150,7 +150,7 @@
   display: block;
   font-family: var(--font-head);
   font-size: 2rem;
-  color: var(--blue);
+  color: var(--accent);
 }
 .stat span {
   color: var(--muted);
@@ -168,13 +168,13 @@
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--glow);
-  border-color: var(--violet);
+  border-color: var(--primary);
 }
 .card h3 a {
   color: var(--text);
 }
 .card-kicker {
-  color: var(--blue);
+  color: var(--accent);
   font-family: monospace;
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -210,7 +210,7 @@
 }
 .post h2 {
   margin-top: 1.8em;
-  color: var(--blue);
+  color: var(--accent);
 }
 .post li {
   margin-bottom: 0.4rem;
@@ -265,7 +265,7 @@ th {
 }
 .bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--violet), var(--blue));
+  background: linear-gradient(90deg, var(--primary), var(--accent));
   border-radius: 999px;
 }
 
@@ -289,11 +289,11 @@ th {
   font-family: var(--font-head);
   font-size: 3rem;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--violet), var(--blue));
+  background: linear-gradient(135deg, var(--primary), var(--accent));
   box-shadow: var(--glow);
 }
 .quote {
-  border-left: 3px solid var(--violet);
+  border-left: 3px solid var(--primary);
   padding-left: 1rem;
   font-style: italic;
   color: var(--muted);
@@ -342,6 +342,6 @@ textarea {
 }
 .form-status {
   min-height: 1.5em;
-  color: var(--blue);
+  color: var(--accent);
   margin: 0;
 }
