@@ -1,0 +1,557 @@
+/* The isometric Sanctuary home page */
+.hub-head {
+  text-align: center;
+  padding-top: 1.25rem;
+}
+.hub-head h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin-bottom: 0.2rem;
+  background: linear-gradient(90deg, var(--text), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hub-head .tagline {
+  margin-bottom: 0.9rem;
+}
+
+.hub-stage {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--glow);
+  background: radial-gradient(900px 520px at 50% 30%, rgba(139, 92, 246, 0.2), transparent), #06060f;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+.hub-stage.leaving {
+  opacity: 0;
+  transform: scale(1.035);
+}
+.hub-scroller {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.hub-svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 761px) {
+  /* Fit the whole room in the window; the picture stays centred if the box is wider than needed */
+  .hub-svg {
+    max-height: clamp(460px, calc(100vh - 250px), 780px);
+  }
+}
+.hub-svg:focus {
+  outline: none;
+}
+.hub-stage:has(.hub-svg:focus-visible) {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue), var(--glow);
+}
+
+.hub-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  min-height: 4.25rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  background: rgba(13, 13, 28, 0.85);
+}
+.hub-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+.hub-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  animation: prompt-in 0.25s ease both;
+}
+.hub-prompt[hidden],
+.hub-hint[hidden] {
+  display: none;
+}
+.hub-prompt-text {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.hub-key {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: monospace;
+}
+@keyframes prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Scene ---------- */
+.hub-svg .wall-r {
+  fill: url(#g-wall-r);
+}
+.hub-svg .wall-l {
+  fill: url(#g-wall-l);
+}
+.hub-svg .trim {
+  fill: #2d2866;
+}
+.hub-svg .trim.top {
+  fill: #3a3182;
+}
+.hub-svg .window-sky {
+  fill: url(#g-sky);
+}
+.hub-svg .moon {
+  fill: #e3e8ff;
+  filter: drop-shadow(0 0 6px rgba(190, 210, 255, 0.8));
+}
+.hub-svg .star {
+  fill: #fff;
+  animation: twinkle 3s ease-in-out infinite;
+}
+.hub-svg .star.s2 { animation-delay: 0.6s; }
+.hub-svg .star.s3 { animation-delay: 1.2s; }
+.hub-svg .star.s4 { animation-delay: 1.8s; }
+.hub-svg .star.s5 { animation-delay: 2.3s; }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.hub-svg .window-frame {
+  fill: none;
+  stroke: #4a3fa0;
+  stroke-width: 5;
+}
+.hub-svg .window-bar {
+  stroke: #4a3fa0;
+  stroke-width: 3;
+}
+.hub-svg .sill {
+  fill: #3a3182;
+}
+.hub-svg .torch-bracket {
+  fill: #4a3fa0;
+}
+.hub-svg .torch-flame {
+  fill: #fb923c;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame 1.1s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(251, 146, 60, 0.9));
+}
+.hub-svg .torch-flame.f2 { animation-delay: 0.3s; }
+.hub-svg .torch-flame.f3 { animation-delay: 0.6s; }
+.hub-svg .torch-flame.f4 { animation-delay: 0.9s; }
+@keyframes flame {
+  0%, 100% { transform: scale(1, 1); opacity: 0.85; }
+  35% { transform: scale(0.88, 1.12); opacity: 1; }
+  70% { transform: scale(1.08, 0.94); opacity: 0.9; }
+}
+.hub-svg .banner {
+  fill: #4b2fb3;
+  stroke: #8b5cf6;
+  stroke-width: 2;
+}
+.hub-svg .banner-tail {
+  fill: #4b2fb3;
+}
+.hub-svg .banner-text {
+  fill: #e8e8f6;
+  font: 700 10px var(--font-head);
+  letter-spacing: 0.18em;
+}
+.hub-svg .banner-text.big {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  fill: #38bdf8;
+}
+.hub-svg .banner-rule {
+  fill: #8b5cf6;
+}
+
+.hub-svg .slab-l { fill: #0d0b26; }
+.hub-svg .slab-r { fill: #090820; }
+.hub-svg .tile { stroke: rgba(139, 92, 246, 0.16); stroke-width: 1; }
+.hub-svg .tile.t0 { fill: #1b1844; }
+.hub-svg .tile.t1 { fill: #211d52; }
+.hub-svg .tile.edge { fill: #15123a; }
+.hub-svg .floor-edge {
+  fill: none;
+  stroke: rgba(139, 92, 246, 0.55);
+  stroke-width: 2;
+}
+.hub-svg .rune-ring {
+  fill: none;
+  stroke: var(--violet);
+  stroke-opacity: calc(0.25 + var(--aura, 0.12));
+  stroke-width: 2;
+  stroke-dasharray: 10 14;
+  animation: ring-run 18s linear infinite;
+}
+.hub-svg .rune-ring.inner {
+  stroke: var(--blue);
+  stroke-dasharray: 4 10;
+  animation-direction: reverse;
+}
+@keyframes ring-run {
+  to { stroke-dashoffset: -240; }
+}
+.hub-svg .floor-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.hub-svg .tile-hover {
+  fill: rgba(56, 189, 248, 0.22);
+  stroke: var(--blue);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.hub-svg .tile-hover[hidden] {
+  display: none;
+}
+.hub-svg .beam {
+  fill: url(#g-beam);
+  pointer-events: none;
+  animation: beam 6s ease-in-out infinite;
+}
+@keyframes beam {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.hub-svg .dust {
+  pointer-events: none;
+  transition: transform 0.6s ease-out;
+}
+.hub-svg .mote {
+  fill: #cfe0ff;
+  opacity: 0.6;
+  animation: mote 7s ease-in-out infinite;
+}
+.hub-svg .mote.m1 { animation-duration: 9s; animation-delay: -2s; }
+.hub-svg .mote.m2 { animation-duration: 11s; animation-delay: -5s; }
+@keyframes mote {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  50% { transform: translate(8px, -14px); opacity: 0.8; }
+}
+
+/* Click ripple and footstep puff */
+.hub-svg .ripple {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  pointer-events: none;
+  animation: ripple 0.8s ease-out forwards;
+}
+@keyframes ripple {
+  from { opacity: 0.9; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(3.4); }
+}
+.hub-svg .ripple,
+.hub-svg .puff {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hub-svg .puff {
+  fill: rgba(200, 190, 255, 0.5);
+  pointer-events: none;
+  animation: puff 0.6s ease-out forwards;
+}
+@keyframes puff {
+  from { opacity: 0.6; transform: scale(0.6); }
+  to { opacity: 0; transform: translateY(-6px) scale(2.2); }
+}
+
+/* ---------- Stations ---------- */
+.hub-svg .station {
+  cursor: pointer;
+  outline: none;
+}
+.hub-svg .station .hit {
+  fill: transparent;
+}
+.hub-svg .station .lift {
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3), filter 0.25s;
+}
+.hub-svg .station:hover .lift,
+.hub-svg .station:focus-visible .lift,
+.hub-svg .station.is-near .lift {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.85));
+}
+.hub-svg .station:focus-visible .hit {
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.hub-svg .cub polygon {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.hub-svg #hub-labels {
+  pointer-events: none;
+}
+.hub-svg .label {
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.hub-svg .label rect {
+  fill: rgba(7, 7, 15, 0.82);
+  stroke: var(--border);
+}
+.hub-svg .label text {
+  fill: var(--text);
+  font: 600 14px var(--font-head);
+}
+.hub-svg .label.on {
+  opacity: 1;
+}
+.hub-svg .label.on rect {
+  stroke: var(--blue);
+  fill: rgba(20, 16, 54, 0.95);
+}
+.hub-svg .aura {
+  fill: var(--violet);
+  opacity: calc(var(--aura, 0.12) * 0.7);
+  pointer-events: none;
+  animation: breathe 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(0.94); }
+  50% { transform: scale(1.06); }
+}
+.hub-svg .gem {
+  fill: #38bdf8;
+  filter: drop-shadow(0 0 8px #38bdf8);
+  animation: bob 2.6s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.hub-svg .book.b0 { fill: #8b5cf6; }
+.hub-svg .book.b1 { fill: #38bdf8; }
+.hub-svg .book.b2 { fill: #c084fc; }
+.hub-svg .book.b3 { fill: #6366f1; }
+.hub-svg .lamp {
+  fill: #fbbf24;
+  opacity: 0.9;
+  animation: breathe 3s ease-in-out infinite;
+}
+.hub-svg .orb {
+  fill: #38bdf8;
+  filter: drop-shadow(0 0 8px #38bdf8);
+  animation: bob 3s ease-in-out infinite;
+}
+.hub-svg .mat {
+  fill: #2a2457;
+  stroke: rgba(139, 92, 246, 0.5);
+}
+.hub-svg .dummy-head {
+  fill: #b98a5a;
+  stroke: rgba(255, 255, 255, 0.15);
+}
+.hub-svg .blade {
+  fill: #cbd5e1;
+}
+.hub-svg .mouth {
+  fill: #fb923c;
+  animation: glowpulse 1.4s ease-in-out infinite;
+}
+@keyframes glowpulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+.hub-svg .flame {
+  fill: #fde68a;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame 0.9s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px #fb923c);
+}
+.hub-svg .ember {
+  fill: #fdba74;
+  opacity: 0;
+  animation: ember 2.6s ease-out infinite;
+}
+.hub-svg .ember.e2 { animation-delay: 0.5s; }
+.hub-svg .ember.e3 { animation-delay: 1s; }
+.hub-svg .ember.e4 { animation-delay: 1.5s; }
+.hub-svg .ember.e5 { animation-delay: 2s; }
+@keyframes ember {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(10px, -56px); }
+}
+.hub-svg .portal {
+  fill: url(#g-portal);
+  opacity: 0.75;
+  animation: glowpulse 2.4s ease-in-out infinite;
+}
+.hub-svg .portal-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: portal-ring 3s ease-in-out infinite;
+}
+.hub-svg .portal-ring.r2 {
+  animation-delay: -1.5s;
+}
+@keyframes portal-ring {
+  0%, 100% { transform: scale(0.82); opacity: 0.2; }
+  50% { transform: scale(1.04); opacity: 0.9; }
+}
+.hub-svg .tip-l { fill: #4f48a8; }
+.hub-svg .tip-r { fill: #2c2870; }
+.hub-svg .rune {
+  fill: #38bdf8;
+  filter: drop-shadow(0 0 6px #38bdf8);
+  animation: glowpulse 2.2s ease-in-out infinite;
+}
+
+/* ---------- Shadow soldiers ---------- */
+.hub-svg .soldier .s-body path,
+.hub-svg .soldier .s-body circle {
+  fill: #14143a;
+  stroke: var(--violet);
+  stroke-width: 1.4;
+}
+.hub-svg .soldier .s-body .s-eye {
+  fill: var(--blue);
+  stroke: none;
+}
+.hub-svg .soldier .s-body {
+  animation: sway 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+.hub-svg .soldier .s-shadow {
+  fill: rgba(0, 0, 0, 0.45);
+}
+.hub-svg .soldier-slot polygon {
+  fill: none;
+  stroke: rgba(139, 92, 246, 0.35);
+  stroke-dasharray: 4 4;
+}
+
+/* ---------- The walking character ---------- */
+.hub-svg .hunter {
+  pointer-events: none;
+}
+.hub-svg .hunter-flip {
+  transition: transform 0.12s;
+}
+.hub-svg .h-ring {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2;
+  animation: ring-pulse 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.92); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+.hub-svg .h-shadow {
+  fill: rgba(0, 0, 0, 0.5);
+}
+.hub-svg .h-body {
+  animation: idle-bob 2.6s ease-in-out infinite;
+}
+@keyframes idle-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+.hub-svg .h-head {
+  filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.6));
+}
+.hub-svg .leg,
+.hub-svg .arm {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.hub-svg .hunter.walking .h-body {
+  animation: walk-bob 0.36s ease-in-out infinite;
+}
+.hub-svg .hunter.walking .leg-l,
+.hub-svg .hunter.walking .arm-r {
+  animation: swing-a 0.36s ease-in-out infinite;
+}
+.hub-svg .hunter.walking .leg-r,
+.hub-svg .hunter.walking .arm-l {
+  animation: swing-b 0.36s ease-in-out infinite;
+}
+@keyframes swing-a {
+  0%, 100% { transform: rotate(26deg); }
+  50% { transform: rotate(-26deg); }
+}
+@keyframes swing-b {
+  0%, 100% { transform: rotate(-26deg); }
+  50% { transform: rotate(26deg); }
+}
+@keyframes walk-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.hub-svg .bubble {
+  animation: bubble 2.2s ease-in-out infinite;
+}
+.hub-svg .bubble rect,
+.hub-svg .bubble path {
+  fill: rgba(7, 7, 15, 0.88);
+  stroke: var(--violet);
+}
+.hub-svg .bubble text {
+  fill: var(--text);
+  font: 600 12px var(--font-head);
+}
+.hub-svg .hunter.moved .bubble {
+  display: none;
+}
+@keyframes bubble {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (max-width: 760px) {
+  .hub-svg .label text {
+    font-size: 15px;
+  }
+  /* Keep the "Enter" prompt on screen while the scene is taller than the phone */
+  .hub-stage {
+    overflow: clip;
+  }
+  .hub-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+  }
+}

@@ -54,9 +54,9 @@ function sceneHtml(scene) {
   const actions =
     scene.type === 'final'
       ? `<div class="intro-actions">
-           <a class="btn" href="/sanctuary.html">Enter the Sanctuary</a>
+           <a class="btn" href="/index.html">Enter the Sanctuary</a>
            <a class="btn btn-ghost" href="/post.html?slug=year-1">Read the Journey</a>
-           <button class="btn btn-ghost" type="button" data-act="close">Stay on the homepage</button>
+           
          </div>`
       : ''
   return `
@@ -158,7 +158,16 @@ export function playIntro() {
     if (act === 'skip' || act === 'close') return close()
     if (act === 'next') return show(index + 1)
     if (act === 'back') return show(index - 1)
-    if (e.target.closest('a')) return markSeen() // let the link navigate
+    const link = e.target.closest('a')
+    if (link) {
+      markSeen()
+      // On the home page the hub is already behind the intro, so just close it.
+      if (link.getAttribute('href') === '/index.html' && document.body.dataset.page === 'hub') {
+        e.preventDefault()
+        close()
+      }
+      return
+    }
     if (e.target.closest('.intro-stage') && index < last) show(index + 1) // tap a scene to advance
   })
 

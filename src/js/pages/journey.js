@@ -1,5 +1,5 @@
 import { posts } from '../../data/posts.js'
-import { gwa } from '../../data/site.js'
+import { gwa, stats } from '../../data/site.js'
 import { postCard, esc } from '../utils.js'
 
 export default function journey(main) {
@@ -18,6 +18,9 @@ export default function journey(main) {
     <section class="section">
       <h1>The Journey</h1>
       <p class="lead">One chapter for every year of my BS Computer Science course at AISAT College of Dasmari\u00f1as.</p>
+      <div class="stats" aria-label="Quick stats">
+        ${stats.map((s) => `<div class="stat"><strong>${s.value}</strong><span>${s.label}</span></div>`).join('')}
+      </div>
       <div class="grid">${posts.filter((p) => p.category === 'journey').map(postCard).join('')}</div>
     </section>
 

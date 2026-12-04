@@ -11,7 +11,7 @@ Built for SE101 (Software Engineering 1) by Dave G. Lagradilla, BS Computer Scie
 
 | Page | What it has |
 |---|---|
-| Home | Intro, quick stats, and links to every chapter |
+| Home | The Sanctuary: an isometric room with a walking character; every station links to a page |
 | Journey | The four year posts (1st to 4th year) and a GWA-by-semester chart |
 | OJT | OJT overview card and four OJT posts |
 | Sanctuary | An illustrated, clickable map of the site that grows with your rank |
@@ -28,7 +28,7 @@ In total there are 9 posts: 4 year posts, 4 OJT posts and 1 final reflection.
 - **System window:** a quest log of every chapter and the achievement list.
 - **Save, export, import and reset:** progress is stored in the browser (localStorage) and can be exported as a small JSON file.
 - **Reading progress bar** on every chapter.
-- **GWA chart** drawn with plain HTML and CSS.
+- **Isometric Sanctuary home:** walk a character around an animated room; shadow soldiers appear for every chapter you clear.
 - **Sanctuary hub:** a clickable SVG scene where cleared chapters summon shadow soldiers.
 - **About photo toggle:** switch between an anime-style portrait and a real photo.
 - **Responsive navigation** with a mobile menu, a skip link and keyboard-friendly focus styles.
