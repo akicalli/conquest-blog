@@ -64,12 +64,12 @@ const monument = () => `
   ${quadL(-0.06, 0.06, 0.222, 40, 98, 'rune')}`
 
 export const STATIONS = [
-  { id: 'throne', name: 'The Throne', href: '/about.html', goes: 'About', blurb: 'Who I am, my skills and my achievements.', gx: 1, gy: 1, stand: { x: 2, y: 2 }, label: { dx: 0, dy: 66 }, art: throne },
-  { id: 'archive', name: 'The Archive', href: '/journey.html', goes: 'Journey', blurb: 'The four year chapters of my course, from 1st year to 4th year.', gx: 1, gy: 4, stand: { x: 2, y: 4 }, label: { dx: 0, dy: 46 }, art: archive },
-  { id: 'monument', name: 'The Monument', href: '/post.html?slug=final-reflection', goes: 'Final Reflection', blurb: 'A look back at everything I learned.', gx: 1, gy: 7, stand: { x: 2, y: 7 }, label: { dx: 0, dy: 46 }, art: monument },
-  { id: 'training', name: 'Training Yard', href: '/ojt.html', goes: 'OJT', blurb: '500 hours of on-the-job training at Helpline Management Corp.', gx: 4, gy: 1, stand: { x: 4, y: 2 }, label: { dx: -78, dy: 52 }, art: training },
-  { id: 'forge', name: 'The Forge', href: '/projects.html', goes: 'Projects', blurb: 'The systems and projects I built along the way.', gx: 7, gy: 1, stand: { x: 7, y: 2 }, label: { dx: 0, dy: 62 }, art: forge },
-  { id: 'gate', name: 'The Gate', href: '/contact.html', goes: 'Contact', blurb: 'Send me a message or find me online.', gx: 7, gy: 4, stand: { x: 6, y: 4 }, label: { dx: 0, dy: 46 }, art: gate },
+  { id: 'throne', name: 'The Throne', href: '/about.html', goes: 'About', blurb: 'Who I am, my skills and my achievements.', gx: 1, gy: 1, stand: { x: 2, y: 2 }, label: { dx: 0, dy: 66 }, top: -148, mission: { title: 'Approach the Throne', goal: 'Meet the Hunter behind the blog.' }, detail: 'Meet the Hunter behind the blog: who I am, where I study, my skills and my achievements. You can also flip between my anime-style portrait and a real photo.', facts: ['BS Computer Science at AISAT College of Dasmariñas', 'Skills: Laravel, PHP, JavaScript, Java, Python, Visual Basic', 'Dean’s Lister from 1st year 2nd semester to 3rd year'], art: throne },
+  { id: 'archive', name: 'The Archive', href: '/journey.html', goes: 'Journey', blurb: 'The four year chapters of my course, from 1st year to 4th year.', gx: 1, gy: 4, stand: { x: 2, y: 4 }, label: { dx: 0, dy: 46 }, top: -136, mission: { title: 'Visit the Archive', goal: 'Read how the four years went.' }, detail: 'Four chapters, one for every year of my course, from 1st year to 4th year, plus my GWA for each semester.', facts: ['Chapter 1: The Awakening', 'Chapter 2: Mastering Time', 'Chapter 3: Holding the Line', 'Chapter 4: The Final Gate'], art: archive },
+  { id: 'monument', name: 'The Monument', href: '/post.html?slug=final-reflection', goes: 'Final Reflection', blurb: 'A look back at everything I learned.', gx: 1, gy: 7, stand: { x: 2, y: 7 }, label: { dx: 0, dy: 46 }, top: -196, mission: { title: 'Read the Monument', goal: 'Take in the final reflection.' }, detail: 'My final reflection: how I changed from 1st year to OJT, the three lessons I am taking with me, and a message for you.', facts: ['Do it, even while scared', 'Ready is a decision', 'Everything starts with small things'], art: monument },
+  { id: 'training', name: 'Training Yard', href: '/ojt.html', goes: 'OJT', blurb: '500 hours of on-the-job training at Helpline Management Corp.', gx: 4, gy: 1, stand: { x: 4, y: 2 }, label: { dx: -78, dy: 52 }, top: -130, mission: { title: 'Train at the Training Yard', goal: 'See what 500 hours of OJT taught me.' }, detail: '500 hours of on-the-job training at Helpline Management Corp., told in four chapters.', facts: ['Day one and learning Laravel', 'Building the Financial Report system', 'Mistakes, feedback and growth', 'What I took away from 500 hours'], art: training },
+  { id: 'forge', name: 'The Forge', href: '/projects.html', goes: 'Projects', blurb: 'The systems and projects I built along the way.', gx: 7, gy: 1, stand: { x: 7, y: 2 }, label: { dx: 0, dy: 62 }, top: -138, mission: { title: 'Inspect the Forge', goal: 'See the systems I built.' }, detail: 'The systems and projects I built along the way, with the tech I used and my role in each.', facts: ['Financial Report (POS system)', 'PASIJODA pickup stop optimization thesis', 'Visual Basic game', 'Motherboard replica'], art: forge },
+  { id: 'gate', name: 'The Gate', href: '/contact.html', goes: 'Contact', blurb: 'Send me a message or find me online.', gx: 7, gy: 4, stand: { x: 6, y: 4 }, label: { dx: 0, dy: 46 }, top: -160, mission: { title: 'Open the Gate', goal: 'Send me a message.' }, detail: 'Get in touch: my email and social links, plus a message form.', facts: ['Email', 'GitHub', 'Instagram and Facebook', 'A message form'], art: gate },
 ]
 
 function stationMarkup(s) {
@@ -91,6 +91,7 @@ function labelsMarkup() {
     return `<g class="label" data-for="${s.id}" transform="translate(${c.x + s.label.dx},${c.y + s.label.dy})">
       <rect x="${-w / 2}" y="-14" width="${w}" height="23" rx="11.5"/>
       <text y="2" text-anchor="middle">${esc(s.name)}</text>
+      <g class="vcheck" transform="translate(${w / 2 + 12},-2)"><circle r="8"/><path d="M-3.6,0 l2.6,2.8 l4.8,-5.4"/></g>
     </g>`
   }).join('')
 }
@@ -184,7 +185,9 @@ export function sceneMarkup() {
     <polygon class="floor-hit" id="hub-hit" points="${toScreen(0, 0).x},${toScreen(0, 0).y} ${toScreen(N, 0).x},${toScreen(N, 0).y} ${toScreen(N, N).x},${toScreen(N, N).y} ${toScreen(0, N).x},${toScreen(0, N).y}"/>
     <polygon class="tile-hover" id="hub-hover" points="0,0" hidden/>
     <g class="beam-layer">${beamMarkup()}</g>
+    <g id="hub-trail"></g>
     <g id="hub-fx-floor"></g>
     <g id="hub-ents">${[...STATIONS].sort((a, b) => a.gx + a.gy - (b.gx + b.gy)).map(stationMarkup).join('')}</g>
-    <g id="hub-labels">${labelsMarkup()}</g>`
+    <g id="hub-labels">${labelsMarkup()}</g>
+    <g id="hub-guide"></g>`
 }

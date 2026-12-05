@@ -189,3 +189,39 @@ th {
 .quote {
   border-left-color: var(--accent);
 }
+
+/* "Back to the Sanctuary" chip on every page except the home page */
+.return-chip {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: rgba(4, 16, 34, 0.92);
+  color: var(--text);
+  font: 700 0.78rem monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 0 16px rgba(45, 140, 255, 0.5), inset 0 0 10px rgba(94, 231, 255, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.return-chip:hover {
+  text-decoration: none;
+  transform: translateX(-3px);
+  box-shadow: 0 0 24px rgba(94, 231, 255, 0.7), inset 0 0 12px rgba(94, 231, 255, 0.25);
+}
+.return-chip span {
+  color: var(--accent);
+}
+@media (max-width: 520px) {
+  .return-chip {
+    left: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.45rem 0.7rem;
+  }
+}

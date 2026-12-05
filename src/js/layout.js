@@ -1,6 +1,7 @@
 // Builds the navbar and footer once so every page shares the same markup.
 import { site, nav } from '../data/site.js'
 import { initHud } from './hud.js'
+import { markVisitedFromLocation } from './guide.js'
 
 export function setActiveNav(key) {
   document.querySelectorAll('.nav-links a').forEach((a) => {
@@ -66,4 +67,16 @@ export function renderLayout() {
 
   initHud(header)
   setActiveNav(document.body.dataset.page)
+
+  // Opening a station's page completes its mission, however you got there.
+  markVisitedFromLocation()
+
+  // Every page except the home page gets a way back to the Sanctuary.
+  if (document.body.dataset.page !== 'hub') {
+    const back = document.createElement('a')
+    back.className = 'return-chip'
+    back.href = '/index.html'
+    back.innerHTML = '<span aria-hidden="true">\u25c4</span> Sanctuary'
+    document.body.append(back)
+  }
 }

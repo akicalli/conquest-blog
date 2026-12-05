@@ -1,12 +1,17 @@
 // The home page: an isometric Sanctuary you can walk around. Every station is a link to a page.
+// Click a station or walk up to it and a holographic window explains it and offers an Enter button.
 import '../../styles/hub.css'
+import '../../styles/guide.css'
 import { posts } from '../../data/posts.js'
 import { RANKS, achievements, unlocked, getRank, getXp, isRead } from '../state.js'
 import { esc } from '../utils.js'
 import { maybeStartIntro, playIntro } from '../intro.js'
+import { showToast } from '../hud.js'
 import { N, toScreen, fromScreen, P } from '../hub/iso.js'
 import { STATIONS, sceneMarkup } from '../hub/scene.js'
-import { createHunter, walkable, nearestWalkable } from '../hub/hunter.js'
+import { createHunter, walkable, nearestWalkable, findPath } from '../hub/hunter.js'
+import { openStationModal, isModalOpen } from '../hub/modal.js'
+import { isVisited, markVisited, nextMissionId, progress, isGuideHidden, setGuideHidden, resetGuide, takeFresh } from '../guide.js'
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -14,8 +19,8 @@ const touchFirst = () => window.matchMedia('(pointer: coarse)').matches
 
 export default function hub(main) {
   const hint = touchFirst()
-    ? 'Tap a station or the floor to walk there.'
-    : 'Click the scene, then walk with the arrow keys or WASD. Click a station to go to it.'
+    ? 'Tap a station for details, or tap the floor to walk.'
+    : 'Click the scene, then walk with the arrow keys or WASD. Click a station for details.'
 
   main.innerHTML = `
     <section class="hub">
@@ -26,12 +31,14 @@ export default function hub(main) {
       </header>
 
       <div class="hub-stage">
+        <div class="guide-strip" id="guide-strip"></div>
         <div class="hub-scroller" id="hub-scroller">
           <svg class="hub-svg" id="hub-svg" viewBox="16 8 928 640" tabindex="0" role="group"
                aria-label="The Sanctuary, an isometric room. Walk with the arrow keys or WASD, or use the list of places below.">
             ${sceneMarkup()}
           </svg>
         </div>
+        <div class="hub-tip" id="hub-tip" hidden></div>
         <div class="hub-bar">
           <p class="hub-hint" id="hub-hint">${hint}</p>
           <div class="hub-prompt" id="hub-prompt" hidden></div>
@@ -60,17 +67,21 @@ export default function hub(main) {
   const svg = main.querySelector('#hub-svg')
   const entLayer = svg.querySelector('#hub-ents')
   const fxFloor = svg.querySelector('#hub-fx-floor')
+  const trail = svg.querySelector('#hub-trail')
+  const guideLayer = svg.querySelector('#hub-guide')
   const hit = svg.querySelector('#hub-hit')
   const hover = svg.querySelector('#hub-hover')
   const promptEl = main.querySelector('#hub-prompt')
   const hintEl = main.querySelector('#hub-hint')
   const live = main.querySelector('#hub-live')
+  const strip = main.querySelector('#guide-strip')
+  const tip = main.querySelector('#hub-tip')
+  const stationEl = (id) => svg.querySelector(`.station[data-id="${id}"]`)
 
   // ---- Depth sorting: the character is placed between the static pieces by their grid depth ----
-  let statics = [...entLayer.children].map((el) => ({ el, depth: Number(el.dataset.depth) || 0 }))
+  let statics = [...entLayer.children].map((el) => ({ el, depth: 0 }))
   STATIONS.forEach((s) => {
-    const el = entLayer.querySelector(`[data-id="${s.id}"]`)
-    statics.find((e) => e.el === el).depth = s.gx + s.gy
+    statics.find((e) => e.el === stationEl(s.id)).depth = s.gx + s.gy
   })
 
   const hunter = createHunter({
@@ -81,10 +92,15 @@ export default function hub(main) {
       if (done) {
         puff(p)
         follow()
+        drawTrail()
       }
     },
     onArrive(cell) {
-      setNear(stationNear(cell))
+      const s = stationNear(cell)
+      const changed = s !== near
+      setNear(s)
+      // Walking up to a station opens its info window (once, until you walk away and come back).
+      if (s && changed && s.id !== dismissedId && s.id !== suppressId) openInfo(s)
     },
   })
 
@@ -138,33 +154,82 @@ export default function hub(main) {
     renderSoldiers()
   })
 
+  // ---- Mission guide: a strip with the current mission, a guide arrow over the target and a glowing path to it ----
+  function tilePoints(c) {
+    const a = toScreen(c.x, c.y)
+    const b = toScreen(c.x + 1, c.y)
+    const d = toScreen(c.x + 1, c.y + 1)
+    const f = toScreen(c.x, c.y + 1)
+    return `${a.x},${a.y} ${b.x},${b.y} ${d.x},${d.y} ${f.x},${f.y}`
+  }
+
+  const targetStation = () => STATIONS.find((s) => s.id === nextMissionId()) || null
+
+  function drawTrail() {
+    const t = targetStation()
+    if (isGuideHidden() || !t) {
+      trail.innerHTML = ''
+      return
+    }
+    const path = findPath(hunter.cell(), t.stand)
+    trail.innerHTML = path
+      .map((c, i) => `<polygon class="trail${i === path.length - 1 ? ' end' : ''}" style="animation-delay:${i * 0.09}s" points="${tilePoints(c)}"/>`)
+      .join('')
+  }
+
+  function renderGuide() {
+    const t = targetStation()
+    const hidden = isGuideHidden()
+    const { done, total } = progress()
+
+    if (hidden) {
+      strip.innerHTML = '<button class="link-btn" type="button" data-g="show">Show mission guide</button>'
+    } else if (!t) {
+      strip.innerHTML = `<span class="guide-tag">[ ALL MISSIONS COMPLETE ]</span>
+        <span class="guide-text">The Sanctuary is yours, Hunter.</span>
+        <button class="link-btn" type="button" data-g="reset">Restart guide</button>`
+    } else {
+      strip.innerHTML = `<span class="guide-tag">[ MISSION ${done + 1} / ${total} ]</span>
+        <span class="guide-text"><strong>${esc(t.mission.title)}</strong> \u2014 ${esc(t.mission.goal)}</span>
+        <button class="link-btn" type="button" data-g="hide">Hide guide</button>`
+    }
+    strip.classList.toggle('is-hidden', hidden)
+
+    // the arrow floating over the target station
+    if (hidden || !t) {
+      guideLayer.innerHTML = ''
+    } else {
+      const c = toScreen(t.gx + 0.5, t.gy + 0.5)
+      guideLayer.innerHTML = `<g transform="translate(${c.x},${c.y + t.top})">
+        <g class="guide-arrow"><path d="M-16,-26 L0,-6 L16,-26 L0,-18 Z"/><path class="a2" d="M-16,-42 L0,-22 L16,-42 L0,-34 Z"/></g></g>`
+    }
+    STATIONS.forEach((s) => {
+      stationEl(s.id).classList.toggle('is-target', !hidden && !!t && t.id === s.id)
+      svg.querySelector(`.label[data-for="${s.id}"]`).classList.toggle('done', isVisited(s.id))
+    })
+    drawTrail()
+  }
+
+  strip.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-g]')?.dataset.g
+    if (g === 'hide') setGuideHidden(true)
+    else if (g === 'show') setGuideHidden(false)
+    else if (g === 'reset') resetGuide()
+  })
+  window.addEventListener('conquest:guide', renderGuide)
+
   // ---- Name plates brighten for the station you point at, focus, or stand next to ----
   let nearId = null
   let pointId = null
-  function showLabel(id) {
-    nearId = id
-    refreshLabels()
-  }
   function refreshLabels() {
     svg.querySelectorAll('.label').forEach((l) => l.classList.toggle('on', l.dataset.for === nearId || l.dataset.for === pointId))
   }
-  svg.querySelectorAll('.station').forEach((a) => {
-    const on = () => {
-      pointId = a.dataset.id
-      refreshLabels()
-    }
-    const off = () => {
-      pointId = null
-      refreshLabels()
-    }
-    a.addEventListener('pointerenter', on)
-    a.addEventListener('pointerleave', off)
-    a.addEventListener('focus', on)
-    a.addEventListener('blur', off)
-  })
 
-  // ---- Prompt shown when the character stands next to a station ----
+  // ---- Info window + prompt ----
   let near = null
+  let dismissedId = null // closed the window for this station; do not reopen until you walk away
+  let suppressId = null // chose "Walk here"; do not reopen on arrival
+
   const stationNear = (cell) => {
     let best = null
     let bestD = Infinity
@@ -178,18 +243,43 @@ export default function hub(main) {
     return best
   }
 
+  function openInfo(s) {
+    if (isModalOpen()) return
+    showTip(null)
+    openStationModal(s, {
+      mission: !isGuideHidden() && nextMissionId() === s.id,
+      visited: isVisited(s.id),
+      canWalk: near !== s,
+      onEnter: () => enter(s.href, s.id),
+      onWalk: () => {
+        suppressId = s.id
+        setNear(null)
+        suppressId = s.id
+        ripple(s.stand)
+        hunter.walkTo(s.stand)
+        svg.focus({ preventScroll: true })
+      },
+      onClose: () => {
+        dismissedId = s.id
+      },
+    })
+  }
+
   function setNear(s) {
     if (s === near) return
     near = s
+    if (!s || s.id !== dismissedId) dismissedId = null
+    if (!s) suppressId = null
     svg.querySelectorAll('.station').forEach((a) => a.classList.toggle('is-near', !!s && a.dataset.id === s.id))
-    showLabel(s ? s.id : null)
+    nearId = s ? s.id : null
+    refreshLabels()
     if (s) {
       promptEl.hidden = false
       hintEl.hidden = true
       promptEl.innerHTML = `<span class="hub-prompt-text">${esc(s.blurb)}</span>
-        <a class="btn" data-enter href="${s.href}">Enter ${esc(s.name)}</a>
-        <span class="hub-key" aria-hidden="true">or press Enter</span>`
-      live.textContent = `Next to ${s.name}. Press Enter to open ${s.goes}.`
+        <button class="btn btn-ghost" type="button" data-details="${s.id}">Details</button>
+        <a class="btn" data-enter data-id="${s.id}" href="${s.href}">Enter</a>`
+      live.textContent = `Next to ${s.name}. Details are open; choose Enter to go to ${s.goes}.`
     } else {
       promptEl.hidden = true
       hintEl.hidden = false
@@ -199,7 +289,8 @@ export default function hub(main) {
   }
 
   // ---- Leaving the scene: a quick fade, then the page changes ----
-  function enter(href) {
+  function enter(href, id) {
+    if (id) markVisited(id)
     if (reduced()) {
       location.href = href
       return
@@ -209,13 +300,28 @@ export default function hub(main) {
   }
 
   stage.addEventListener('click', (e) => {
+    const details = e.target.closest('[data-details]')
+    if (details) return openInfo(STATIONS.find((s) => s.id === details.dataset.details))
     const link = e.target.closest('a[data-enter]')
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return
     e.preventDefault()
-    enter(link.getAttribute('href'))
+    enter(link.getAttribute('href'), link.dataset.id)
   })
 
-  // ---- Pointer: hover tile, click to walk, click a station to walk to it ----
+  // ---- Hover tooltip ----
+  function showTip(s, e) {
+    if (!s) {
+      tip.hidden = true
+      return
+    }
+    const r = stage.getBoundingClientRect()
+    tip.innerHTML = `<strong>${esc(s.name)}</strong><span>Opens ${esc(s.goes)} \u00b7 click for details</span>`
+    tip.style.left = `${Math.min(e.clientX - r.left + 16, r.width - 190)}px`
+    tip.style.top = `${e.clientY - r.top + 16}px`
+    tip.hidden = false
+  }
+
+  // ---- Pointer: hover tile, click to walk, click a station for its info ----
   function svgPoint(e) {
     const pt = svg.createSVGPoint()
     pt.x = e.clientX
@@ -262,11 +368,7 @@ export default function hub(main) {
       hover.setAttribute('hidden', '')
       return
     }
-    const a = toScreen(c.x, c.y)
-    const b = toScreen(c.x + 1, c.y)
-    const d = toScreen(c.x + 1, c.y + 1)
-    const f = toScreen(c.x, c.y + 1)
-    hover.setAttribute('points', `${a.x},${a.y} ${b.x},${b.y} ${d.x},${d.y} ${f.x},${f.y}`)
+    hover.setAttribute('points', tilePoints(c))
     hover.removeAttribute('hidden')
   })
   hit.addEventListener('pointerleave', () => hover.setAttribute('hidden', ''))
@@ -284,24 +386,31 @@ export default function hub(main) {
   svg.querySelectorAll('.station').forEach((a) => {
     const s = STATIONS.find((x) => x.id === a.dataset.id)
     a.addEventListener('click', (e) => {
-      if (e.detail === 0 || e.metaKey || e.ctrlKey || e.shiftKey) {
-        // Keyboard activation (Tab, then Enter) goes straight to the page.
-        if (e.detail === 0) {
-          e.preventDefault()
-          enter(s.href)
-        }
-        return
-      }
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return
       e.preventDefault()
-      if (near === s) return enter(s.href) // already standing here: go in
-      ripple(s.stand)
-      setNear(null)
-      hunter.walkTo(s.stand)
-      svg.focus({ preventScroll: true })
+      openInfo(s)
     })
+    const on = (e) => {
+      pointId = s.id
+      refreshLabels()
+      if (e.pointerType === 'mouse') showTip(s, e)
+    }
+    const off = () => {
+      pointId = null
+      refreshLabels()
+      showTip(null)
+    }
+    a.addEventListener('pointerenter', on)
+    a.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && showTip(s, e))
+    a.addEventListener('pointerleave', off)
+    a.addEventListener('focus', () => {
+      pointId = s.id
+      refreshLabels()
+    })
+    a.addEventListener('blur', off)
   })
 
-  // ---- Keyboard: arrow keys or WASD, relative to the screen; Enter opens the nearby station ----
+  // ---- Keyboard: arrow keys or WASD, relative to the screen ----
   const VEC = { ArrowUp: [-1, -1], w: [-1, -1], ArrowDown: [1, 1], s: [1, 1], ArrowLeft: [-1, 1], a: [-1, 1], ArrowRight: [1, -1], d: [1, -1] }
   const held = new Set()
   const heldKey = (k) => (k.length === 1 ? k.toLowerCase() : k)
@@ -327,7 +436,7 @@ export default function hub(main) {
       }
     } else if (e.key === 'Enter' && e.target === svg && near) {
       e.preventDefault()
-      enter(near.href)
+      openInfo(near)
     }
   })
   stage.addEventListener('keyup', (e) => {
@@ -365,6 +474,16 @@ export default function hub(main) {
       const py = ((e.clientY - r.top) / r.height - 0.5) * 8
       dust.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`
     })
+  }
+
+  renderGuide()
+
+  // Missions finished since the hub was last shown
+  const fresh = takeFresh()
+  if (fresh.length) {
+    const names = fresh.map((id) => STATIONS.find((s) => s.id === id)?.name).filter(Boolean)
+    const t = targetStation()
+    showToast([`Mission complete: ${names.join(', ')}`, t ? `Next: ${t.mission.title}` : 'All missions complete!'])
   }
 
   main.querySelector('#replay-intro').addEventListener('click', playIntro)
