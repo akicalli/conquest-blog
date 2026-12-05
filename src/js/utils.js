@@ -1,4 +1,5 @@
 // Small helpers shared by the page modules.
+import { isRead, XP_PER_POST } from './state.js'
 
 // Turns text into safe HTML text.
 export function esc(value) {
@@ -19,7 +20,16 @@ export function tagList(tags) {
   return `<div class="tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`
 }
 
-// One post preview card, used on Home, Journey and OJT pages.
+// The card footer: whether the chapter is cleared, and a cue that the whole card opens it.
+function cardFoot(post) {
+  const done = isRead(post.slug)
+  return `<div class="card-foot">
+        <span class="card-status${done ? ' is-done' : ''}">${done ? '\u2714 Cleared' : `+${XP_PER_POST} XP`}</span>
+        <span class="card-cue" aria-hidden="true">Read chapter \u2192</span>
+      </div>`
+}
+
+// One post preview card, used on the Journey and OJT pages. The whole card is clickable.
 export function postCard(post) {
   return `
     <article class="card">
@@ -28,5 +38,6 @@ export function postCard(post) {
       <p>${esc(post.excerpt)}</p>
       ${tagList(post.tags)}
       <p class="card-meta">${esc(post.period)} \u00b7 ${readMins(post)} min read</p>
+      ${cardFoot(post)}
     </article>`
 }

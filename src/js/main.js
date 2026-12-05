@@ -5,6 +5,7 @@ import '../styles/components.css'
 import '../styles/hud.css'
 import '../styles/holo.css'
 import { renderLayout } from './layout.js'
+import { enhancePage } from './cards.js'
 
 renderLayout()
 
@@ -13,4 +14,7 @@ const modules = import.meta.glob('./pages/*.js')
 const page = document.body.dataset.page
 const main = document.getElementById('main')
 
-modules[`./pages/${page}.js`]?.().then((m) => m.default(main))
+modules[`./pages/${page}.js`]?.().then((m) => {
+  m.default(main)
+  enhancePage(main) // clickable cards, scroll reveal, count-up numbers
+})
