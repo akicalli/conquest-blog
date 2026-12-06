@@ -1,0 +1,95 @@
+/* Sanctuary (home page) skin: gives the area around the isometric room the same look as the
+   other pages. The room itself and all of hub.js are untouched. Everything is scoped to the home
+   page and starts with body[data-page="hub"], so it wins over hub.css whatever the load order. */
+
+/* Header: a glass panel with corner brackets and a faint watermark */
+body[data-page="hub"] .hub-head {
+  position: relative;
+  overflow: hidden;
+  margin: 1.25rem 0 1rem;
+  padding: clamp(1.2rem, 3.5vw, 1.8rem) 1rem clamp(0.9rem, 2.5vw, 1.3rem);
+  background: var(--holo-fill);
+  border: 1px solid var(--holo-line);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 28px rgba(45, 140, 255, 0.1), 0 0 20px rgba(45, 140, 255, 0.16);
+}
+body[data-page="hub"] .hub-head::before {
+  --b: var(--accent);
+  --l: 14px;
+  content: "";
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--b), var(--b)) top left / var(--l) 2px,
+    linear-gradient(var(--b), var(--b)) top left / 2px var(--l),
+    linear-gradient(var(--b), var(--b)) top right / var(--l) 2px,
+    linear-gradient(var(--b), var(--b)) top right / 2px var(--l),
+    linear-gradient(var(--b), var(--b)) bottom left / var(--l) 2px,
+    linear-gradient(var(--b), var(--b)) bottom left / 2px var(--l),
+    linear-gradient(var(--b), var(--b)) bottom right / var(--l) 2px,
+    linear-gradient(var(--b), var(--b)) bottom right / 2px var(--l);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 4px var(--b));
+}
+body[data-page="hub"] .hub-head::after {
+  content: "SANCTUARY";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  font: 900 clamp(3rem, 14vw, 8.5rem) / 1 var(--font-head);
+  letter-spacing: 0.06em;
+  color: rgba(94, 231, 255, 0.045);
+  -webkit-text-stroke: 1px rgba(94, 231, 255, 0.12);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+body[data-page="hub"] .hub-head > * {
+  position: relative;
+  z-index: 1;
+}
+body[data-page="hub"] .hub-head h1 {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+body[data-page="hub"] .hub-head .tagline {
+  margin-bottom: 0;
+}
+
+/* Hunter status: a labelled strip above the three stat tiles */
+body[data-page="hub"] #hub-status::before {
+  content: "[ HUNTER STATUS ]";
+  display: block;
+  margin-top: 1.1rem;
+  font: 700 0.72rem monospace;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(94, 231, 255, 0.6);
+}
+body[data-page="hub"] #hub-status .stats {
+  padding-top: 0.6rem;
+}
+
+/* Places: every card is numbered like a station on the map */
+body[data-page="hub"] .hub .section .grid {
+  counter-reset: station;
+}
+body[data-page="hub"] .hub .section .grid .card {
+  counter-increment: station;
+}
+body[data-page="hub"] .hub .section .grid .card h3::before {
+  content: "STATION " counter(station, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.2rem;
+  font: 700 0.68rem monospace;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(94, 231, 255, 0.6);
+}
+body[data-page="hub"] .hub .section .grid .card .card-meta {
+  font: 600 0.74rem monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
