@@ -1,11 +1,14 @@
 // Reading tracker for post pages: a progress bar, and XP once the reader
 // reaches the end of the chapter AND has spent at least 10 seconds on it.
+// When XP is awarded it also sends a "conquest:chapter-cleared" event so the page can play its finale.
 import { markRead, isRead } from './state.js'
 import { showToast } from './hud.js'
 
 const MIN_SECONDS = 10
 
-export function trackReading(post, article) {
+// article: the chapter container (measured for the progress bar)
+// endEl: the element that marks "the end" (the finale panel); falls back to .post-nav for older pages
+export function trackReading(post, article, endEl) {
   const bar = document.createElement('div')
   bar.className = 'read-progress'
   bar.innerHTML = '<div></div>'
@@ -35,6 +38,11 @@ export function trackReading(post, article) {
     const result = markRead(post.slug)
     if (!result) return
     showToast([`Chapter cleared! +${result.gained} XP`, ...result.newly.map((a) => `Achievement unlocked: ${a.name}`)])
+    window.dispatchEvent(
+      new CustomEvent('conquest:chapter-cleared', {
+        detail: { slug: post.slug, gained: result.gained, newly: result.newly },
+      })
+    )
   }
 
   setTimeout(() => {
@@ -42,7 +50,7 @@ export function trackReading(post, article) {
     tryFinish()
   }, MIN_SECONDS * 1000)
 
-  const end = article.querySelector('.post-nav')
+  const end = endEl || article.querySelector('.post-nav')
   if (end) {
     new IntersectionObserver(
       ([entry]) => {
