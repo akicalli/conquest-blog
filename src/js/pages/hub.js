@@ -6,7 +6,8 @@ import { posts } from '../../data/posts.js'
 import { RANKS, achievements, unlocked, getRank, getXp, isRead } from '../state.js'
 import { esc } from '../utils.js'
 import { maybeStartIntro, playIntro } from '../intro.js'
-import { showToast } from '../hud.js'
+import { openPortal, flashScreen } from '../warp.js'
+import { openStatus, isStatusOpen } from '../hub/status.js'
 import { N, toScreen, fromScreen, P } from '../hub/iso.js'
 import { STATIONS, sceneMarkup } from '../hub/scene.js'
 import { createHunter, walkable, nearestWalkable, findPath } from '../hub/hunter.js'
@@ -69,6 +70,7 @@ export default function hub(main) {
   const fxFloor = svg.querySelector('#hub-fx-floor')
   const trail = svg.querySelector('#hub-trail')
   const guideLayer = svg.querySelector('#hub-guide')
+  const fxTop = svg.querySelector('#hub-fx-top')
   const hit = svg.querySelector('#hub-hit')
   const hover = svg.querySelector('#hub-hover')
   const promptEl = main.querySelector('#hub-prompt')
@@ -77,6 +79,8 @@ export default function hub(main) {
   const strip = main.querySelector('#guide-strip')
   const tip = main.querySelector('#hub-tip')
   const stationEl = (id) => svg.querySelector(`.station[data-id="${id}"]`)
+
+  let entering = false // true while the character walks into a portal
 
   // ---- Depth sorting: the character is placed between the static pieces by their grid depth ----
   let statics = [...entLayer.children].map((el) => ({ el, depth: 0 }))
@@ -96,11 +100,12 @@ export default function hub(main) {
       }
     },
     onArrive(cell) {
+      if (entering) return
       const s = stationNear(cell)
       const changed = s !== near
       setNear(s)
       // Walking up to a station opens its info window (once, until you walk away and come back).
-      if (s && changed && s.id !== dismissedId && s.id !== suppressId) openInfo(s)
+      if (s && changed && s.id !== dismissedId) openInfo(s)
     },
   })
 
@@ -191,6 +196,7 @@ export default function hub(main) {
     } else {
       strip.innerHTML = `<span class="guide-tag">[ MISSION ${done + 1} / ${total} ]</span>
         <span class="guide-text"><strong>${esc(t.mission.title)}</strong> \u2014 ${esc(t.mission.goal)}</span>
+        <button class="link-btn" type="button" data-g="brief">Mission briefing</button>
         <button class="link-btn" type="button" data-g="hide">Hide guide</button>`
     }
     strip.classList.toggle('is-hidden', hidden)
@@ -215,6 +221,7 @@ export default function hub(main) {
     if (g === 'hide') setGuideHidden(true)
     else if (g === 'show') setGuideHidden(false)
     else if (g === 'reset') resetGuide()
+    else if (g === 'brief') showStatus()
   })
   window.addEventListener('conquest:guide', renderGuide)
 
@@ -228,7 +235,6 @@ export default function hub(main) {
   // ---- Info window + prompt ----
   let near = null
   let dismissedId = null // closed the window for this station; do not reopen until you walk away
-  let suppressId = null // chose "Walk here"; do not reopen on arrival
 
   const stationNear = (cell) => {
     let best = null
@@ -249,16 +255,7 @@ export default function hub(main) {
     openStationModal(s, {
       mission: !isGuideHidden() && nextMissionId() === s.id,
       visited: isVisited(s.id),
-      canWalk: near !== s,
-      onEnter: () => enter(s.href, s.id),
-      onWalk: () => {
-        suppressId = s.id
-        setNear(null)
-        suppressId = s.id
-        ripple(s.stand)
-        hunter.walkTo(s.stand)
-        svg.focus({ preventScroll: true })
-      },
+      onEnter: () => enterStation(s),
       onClose: () => {
         dismissedId = s.id
       },
@@ -269,7 +266,6 @@ export default function hub(main) {
     if (s === near) return
     near = s
     if (!s || s.id !== dismissedId) dismissedId = null
-    if (!s) suppressId = null
     svg.querySelectorAll('.station').forEach((a) => a.classList.toggle('is-near', !!s && a.dataset.id === s.id))
     nearId = s ? s.id : null
     refreshLabels()
@@ -288,15 +284,54 @@ export default function hub(main) {
     }
   }
 
-  // ---- Leaving the scene: a quick fade, then the page changes ----
-  function enter(href, id) {
-    if (id) markVisited(id)
+  // ---- Entering a station: walk to its entry tile, step into a portal, flash, then change page ----
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+  async function enterStation(s) {
+    if (entering) return
+    markVisited(s.id)
     if (reduced()) {
-      location.href = href
+      location.href = s.href // no walking or flashing for reduced motion
       return
     }
-    stage.classList.add('leaving')
-    setTimeout(() => (location.href = href), 240)
+    entering = true
+    showTip(null)
+    stage.classList.add('is-entering')
+    const note = document.createElement('p')
+    note.className = 'entering-note'
+    note.textContent = `Entering ${s.name}... (click to skip)`
+    stage.append(note)
+
+    let left = false
+    const go = () => {
+      if (left) return
+      left = true
+      flashScreen()
+      try {
+        sessionStorage.setItem('conquest-warp', '1') // the next page fades the bloom out
+      } catch {
+        // storage blocked: the page still changes
+      }
+      setTimeout(() => (location.href = s.href), 260)
+    }
+    // Escape or a click skips the sequence
+    const skip = (e) => {
+      if (e.type === 'click' || e.key === 'Escape') go()
+    }
+    document.addEventListener('keydown', skip, true)
+    document.addEventListener('click', skip, true)
+
+    await hunter.walkTo(s.stand)
+    if (left) return
+    const to = { x: (s.stand.x + s.gx) / 2, y: (s.stand.y + s.gy) / 2 }
+    const portal = openPortal({ floor: fxFloor, top: fxTop, at: toScreen(to.x + 0.5, to.y + 0.5) })
+    await wait(450)
+    if (left) return
+    await hunter.enterPortal(to, 520)
+    if (left) return
+    portal.flare()
+    await wait(150)
+    go()
   }
 
   stage.addEventListener('click', (e) => {
@@ -305,12 +340,12 @@ export default function hub(main) {
     const link = e.target.closest('a[data-enter]')
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return
     e.preventDefault()
-    enter(link.getAttribute('href'), link.dataset.id)
+    enterStation(STATIONS.find((s) => s.id === link.dataset.id))
   })
 
   // ---- Hover tooltip ----
   function showTip(s, e) {
-    if (!s) {
+    if (!s || entering) {
       tip.hidden = true
       return
     }
@@ -374,6 +409,7 @@ export default function hub(main) {
   hit.addEventListener('pointerleave', () => hover.setAttribute('hidden', ''))
 
   hit.addEventListener('pointerdown', (e) => {
+    if (entering) return
     let c = cellAt(e)
     c = { x: Math.max(1, Math.min(N - 2, c.x)), y: Math.max(1, Math.min(N - 2, c.y)) }
     if (!walkable(c.x, c.y)) c = nearestWalkable(c)
@@ -388,6 +424,7 @@ export default function hub(main) {
     a.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return
       e.preventDefault()
+      if (entering) return
       openInfo(s)
     })
     const on = (e) => {
@@ -426,6 +463,7 @@ export default function hub(main) {
   }
 
   stage.addEventListener('keydown', (e) => {
+    if (entering) return
     const k = heldKey(e.key)
     if (VEC[k] && (e.target === svg || svg.contains(e.target))) {
       e.preventDefault()
@@ -478,14 +516,47 @@ export default function hub(main) {
 
   renderGuide()
 
-  // Missions finished since the hub was last shown
-  const fresh = takeFresh()
-  if (fresh.length) {
-    const names = fresh.map((id) => STATIONS.find((s) => s.id === id)?.name).filter(Boolean)
-    const t = targetStation()
-    showToast([`Mission complete: ${names.join(', ')}`, t ? `Next: ${t.mission.title}` : 'All missions complete!'])
+  // ---- Status window: the mission briefing ----
+  const SESSION_KEY = 'conquest-status-session'
+  const shownThisSession = () => {
+    try {
+      return sessionStorage.getItem(SESSION_KEY) === '1'
+    } catch {
+      return false
+    }
   }
 
+  function showStatus(completedIds = []) {
+    if (isStatusOpen() || isModalOpen() || entering) return
+    try {
+      sessionStorage.setItem(SESSION_KEY, '1')
+    } catch {
+      // storage blocked: it may show again on the next visit
+    }
+    const names = completedIds.map((id) => STATIONS.find((s) => s.id === id)?.name).filter(Boolean)
+    openStatus({ target: isGuideHidden() ? null : targetStation(), completed: names, onAccept: pingGuide })
+  }
+
+  // After "Accept mission": make sure the guide is on and flash the strip once
+  function pingGuide() {
+    if (isGuideHidden()) setGuideHidden(false)
+    stage.classList.add('guide-ping')
+    setTimeout(() => stage.classList.remove('guide-ping'), 2400)
+  }
+
+  const fresh = takeFresh() // missions finished since the hub was last shown
   main.querySelector('#replay-intro').addEventListener('click', playIntro)
   maybeStartIntro() // plays only on a visitor's first visit
+
+  // Shown once per browser session, and again after each completed mission (not if you hid the guide)
+  if (!isGuideHidden() && (fresh.length || !shownThisSession())) {
+    const open = () => setTimeout(() => showStatus(fresh), 600)
+    if (document.querySelector('.intro')) window.addEventListener('conquest:intro-closed', open, { once: true })
+    else open()
+  }
+
+  // Coming back with the browser's Back button: start fresh
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) location.reload()
+  })
 }

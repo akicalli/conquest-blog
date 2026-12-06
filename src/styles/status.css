@@ -1,0 +1,295 @@
+/* The holographic Status window: tilted, outlined, glowing, like a floating system screen */
+.st-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 1rem;
+  background: radial-gradient(800px 500px at 55% 45%, rgba(45, 140, 255, 0.22), transparent), rgba(1, 6, 16, 0.82);
+  backdrop-filter: blur(3px);
+  animation: st-fade 0.25s ease both;
+}
+@keyframes st-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.st {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: 94vh;
+  perspective: 1300px;
+}
+
+/* the neon edge across the top, like the glowing light bar in the show */
+.st-light {
+  position: absolute;
+  top: -10px;
+  right: -26px;
+  width: 78%;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #2d8cff 25%, #bff4ff 80%, #ffffff);
+  box-shadow: 0 0 22px #2d8cff, 0 0 46px rgba(94, 231, 255, 0.7);
+  transform: rotate(-6deg);
+  z-index: 3;
+  animation: st-light 3.2s ease-in-out infinite;
+}
+@keyframes st-light {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+.st-panel {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 2.1rem 1.6rem 1.5rem;
+  border: 1px solid rgba(200, 238, 255, 0.8);
+  background:
+    linear-gradient(115deg, transparent 38%, rgba(94, 231, 255, 0.08) 39%, transparent 40%),
+    linear-gradient(62deg, transparent 58%, rgba(94, 231, 255, 0.07) 59%, transparent 60%),
+    repeating-linear-gradient(125deg, rgba(94, 231, 255, 0.045) 0 1px, transparent 1px 24px),
+    linear-gradient(180deg, rgba(2, 16, 36, 0.9), rgba(1, 8, 20, 0.94));
+  box-shadow: 0 0 34px rgba(45, 140, 255, 0.55), inset 0 0 40px rgba(45, 140, 255, 0.14);
+  color: #e8f8ff;
+  text-shadow: 0 0 10px rgba(94, 231, 255, 0.55);
+  transform: rotateY(var(--ry, -14deg)) rotateX(var(--rx, 5deg));
+  transform-origin: 40% 50%;
+  transition: transform 0.2s ease-out;
+  animation: st-boot 0.9s steps(1, end) both;
+}
+/* a quick flicker as the screen switches on */
+@keyframes st-boot {
+  0% { opacity: 0; filter: brightness(3); }
+  8% { opacity: 0.9; }
+  14% { opacity: 0.15; }
+  22% { opacity: 1; filter: brightness(2); }
+  30% { opacity: 0.4; }
+  40%, 100% { opacity: 1; filter: none; }
+}
+.st-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(190, 240, 255, 0.16), transparent) 0 -120px / 100% 120px no-repeat;
+  animation: st-scan 5s linear infinite;
+}
+@keyframes st-scan {
+  to { background-position: 0 calc(100% + 120px); }
+}
+
+.st-head {
+  display: flex;
+  justify-content: center;
+  margin: -0.4rem 0 1rem;
+}
+.st-head h2 {
+  margin: 0;
+  padding: 0.35rem 3rem;
+  border: 1px solid rgba(200, 238, 255, 0.85);
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  letter-spacing: 0.3em;
+  color: #fff;
+  text-shadow: 0 0 14px #5ee7ff;
+}
+.st-head h2::before {
+  display: none;
+}
+
+.st-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.4rem;
+  margin-bottom: 1rem;
+}
+.st-level {
+  display: grid;
+  justify-items: center;
+}
+.st-level strong {
+  font-size: clamp(3.4rem, 12vw, 4.6rem);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 22px #5ee7ff, 0 0 40px #2d8cff;
+}
+.st-level span {
+  letter-spacing: 0.25em;
+  font-size: 0.85rem;
+}
+.st-fields {
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+.st-fields div {
+  display: flex;
+  gap: 0.5rem;
+}
+.st-fields dt {
+  margin: 0;
+  color: #9fd6ef;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+.st-fields dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.st-box {
+  margin-bottom: 0.9rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(200, 238, 255, 0.7);
+}
+.st-bars {
+  display: grid;
+  gap: 0.8rem;
+}
+.st-ico {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  fill: none;
+  stroke: #e8f8ff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px #5ee7ff);
+}
+.st-bar {
+  display: grid;
+  grid-template-columns: 1.4rem 5.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+.st-track {
+  height: 14px;
+  border: 2px solid #e8f8ff;
+  border-radius: 999px;
+  padding: 1px;
+  box-shadow: 0 0 8px rgba(94, 231, 255, 0.6);
+}
+.st-track i {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2d8cff, #bff4ff);
+  box-shadow: 0 0 10px #5ee7ff;
+  transform-origin: left;
+  animation: st-fill 1s cubic-bezier(0.2, 0.8, 0.3, 1) 0.5s both;
+}
+@keyframes st-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.st-bar small {
+  color: #9fd6ef;
+  font-size: 0.72rem;
+}
+.st-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.7rem 1.2rem;
+}
+.st-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+.st-stat span {
+  color: #9fd6ef;
+}
+.st-stat strong {
+  margin-left: auto;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.st-mission {
+  border-style: dashed;
+  background: rgba(45, 140, 255, 0.1);
+}
+.st-kicker {
+  margin: 0 0 0.3rem;
+  font: 700 0.74rem monospace;
+  letter-spacing: 0.18em;
+  color: #8ff0ff;
+}
+.st-done {
+  margin: 0 0 0.6rem;
+  color: #8ff0ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.st-mtitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+.st-mgoal {
+  margin: 0.15rem 0 0.4rem;
+  color: #c4e6f7;
+}
+.st-mtarget {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8ff0ff;
+}
+.st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .st-panel {
+    transform: none;
+    padding-inline: 1rem;
+  }
+  .st-light {
+    right: -10px;
+  }
+  .st-bar {
+    grid-template-columns: 1.3rem 4.3rem minmax(0, 1fr) auto;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+  }
+  .st-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-stat {
+    font-size: 0.78rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-panel {
+    transform: none;
+  }
+}
+
+/* "Accept mission": the guide strip pulses once */
+.hub-stage.guide-ping .guide-strip {
+  animation: strip-ping 0.6s ease-in-out 3;
+}
+@keyframes strip-ping {
+  0%, 100% { background: rgba(5, 20, 42, 0.85); }
+  50% { background: rgba(45, 140, 255, 0.5); box-shadow: 0 0 22px rgba(94, 231, 255, 0.7); }
+}
+.hub-stage.guide-ping .guide-arrow {
+  animation-duration: 0.35s;
+}

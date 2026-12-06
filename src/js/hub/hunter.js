@@ -111,10 +111,11 @@ export function createHunter({ layer, start, onStep, onArrive }) {
   let dir = { dx: 0, dy: 0 }
   let face = 1
   let raf = 0
+  let arrivals = [] // promises waiting for the character to stop
 
-  const place = () => {
+  const place = (scale = 1, lift = 0) => {
     const s = toScreen(pos.x + 0.5, pos.y + 0.5)
-    el.setAttribute('transform', `translate(${s.x},${s.y})`)
+    el.setAttribute('transform', `translate(${s.x},${s.y + lift}) scale(${scale})`)
   }
   place()
 
@@ -151,6 +152,7 @@ export function createHunter({ layer, start, onStep, onArrive }) {
   function finish() {
     el.classList.remove('walking')
     onArrive?.(cell)
+    arrivals.splice(0).forEach((resolve) => resolve())
   }
 
   function frame(now) {
@@ -189,11 +191,39 @@ export function createHunter({ layer, start, onStep, onArrive }) {
     depth: () => pos.x + pos.y,
     cell: () => ({ ...cell }),
     pos: () => ({ ...pos }),
+    // Walks to a tile; the returned promise resolves when the character has arrived.
     walkTo(target) {
-      const origin = step ? step.to : cell
-      path = findPath(origin, target)
-      if (path.length || step) kick()
-      else finish()
+      return new Promise((resolve) => {
+        arrivals.push(resolve)
+        const origin = step ? step.to : cell
+        path = findPath(origin, target)
+        if (path.length || step) kick()
+        else finish()
+      })
+    },
+    // Steps into a portal: slides to the portal tile while shrinking and sinking into the light.
+    enterPortal(to, ms = 650) {
+      return new Promise((resolve) => {
+        step = null
+        path = []
+        setFace(cell, to)
+        el.classList.add('walking', 'moved')
+        const from = { ...pos }
+        const t0 = performance.now()
+        const tick = (now) => {
+          const t = Math.min(1, (now - t0) / ms)
+          pos = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t }
+          place(Math.max(0.02, 1 - t * t), 22 * t)
+          el.style.opacity = String(Math.max(0, 1 - t * 1.15))
+          onStep?.(pos, false)
+          if (t < 1) requestAnimationFrame(tick)
+          else {
+            el.classList.remove('walking')
+            resolve()
+          }
+        }
+        requestAnimationFrame(tick)
+      })
     },
     setDir(dx, dy) {
       dir = { dx, dy }

@@ -189,5 +189,6 @@ export function sceneMarkup() {
     <g id="hub-fx-floor"></g>
     <g id="hub-ents">${[...STATIONS].sort((a, b) => a.gx + a.gy - (b.gx + b.gy)).map(stationMarkup).join('')}</g>
     <g id="hub-labels">${labelsMarkup()}</g>
-    <g id="hub-guide"></g>`
+    <g id="hub-guide"></g>
+    <g id="hub-fx-top"></g>`
 }

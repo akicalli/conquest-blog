@@ -4,7 +4,7 @@ import { esc } from '../utils.js'
 let current = null
 export const isModalOpen = () => current !== null
 
-export function openStationModal(s, { mission = false, visited = false, canWalk = true, onEnter, onWalk, onClose } = {}) {
+export function openStationModal(s, { mission = false, visited = false, onEnter, onClose } = {}) {
   if (current) return
   const opener = document.activeElement
   const root = document.createElement('div')
@@ -20,7 +20,6 @@ export function openStationModal(s, { mission = false, visited = false, canWalk 
       ${mission ? `<p class="hm-mission"><strong>Current mission:</strong> ${esc(s.mission.title)}</p>` : ''}
       <div class="hm-actions">
         <a class="btn" href="${s.href}" data-act="enter">Enter</a>
-        ${canWalk ? '<button class="btn btn-ghost" type="button" data-act="walk">Walk here</button>' : ''}
         <button class="btn btn-ghost" type="button" data-act="close">Close</button>
       </div>
     </section>`
@@ -28,7 +27,7 @@ export function openStationModal(s, { mission = false, visited = false, canWalk 
   document.body.classList.add('modal-open')
   current = root
 
-  // silent = leaving for another page or walking: no "dismissed" bookkeeping and no focus restore
+  // silent = leaving for another page: no "dismissed" bookkeeping and no focus restore
   function close(silent) {
     document.removeEventListener('keydown', onKey, true)
     root.remove()
@@ -66,13 +65,9 @@ export function openStationModal(s, { mission = false, visited = false, canWalk 
       close(true)
       return onEnter?.()
     }
-    if (act === 'walk') {
-      close(true)
-      return onWalk?.()
-    }
     if (act === 'close' || e.target === root) close(false)
   })
 
   document.addEventListener('keydown', onKey, true)
-  root.querySelector('[data-act=enter]').focus()
+  root.querySelector('[data-act=enter]').focus({ preventScroll: true })
 }

@@ -6,8 +6,11 @@ import '../styles/hud.css'
 import '../styles/holo.css'
 import { renderLayout } from './layout.js'
 import { enhancePage } from './cards.js'
+import { playArrival } from './warp.js'
 
 renderLayout()
+
+playArrival() // soft light bloom when you arrive through a portal
 
 // Vite bundles every file in ./pages; the <body data-page="..."> value picks which one runs.
 const modules = import.meta.glob('./pages/*.js')

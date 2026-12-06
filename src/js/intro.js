@@ -147,6 +147,7 @@ export function playIntro() {
     root.remove()
     document.body.classList.remove('intro-open')
     active = null
+    window.dispatchEvent(new CustomEvent('conquest:intro-closed'))
     if (opener && opener.focus) opener.focus()
   }
 
