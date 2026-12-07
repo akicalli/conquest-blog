@@ -1,4 +1,4 @@
-/* The holographic Status window: tilted, outlined, glowing, like a floating system screen */
+/* The holographic Status window: flat, centered, outlined and glowing, like a floating system screen */
 .st-backdrop {
   position: fixed;
   inset: 0;
@@ -7,7 +7,7 @@
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 1rem;
-  background: radial-gradient(800px 500px at 55% 45%, rgba(45, 140, 255, 0.22), transparent), rgba(1, 6, 16, 0.82);
+  background: radial-gradient(800px 500px at 50% 45%, rgba(45, 140, 255, 0.22), transparent), rgba(1, 6, 16, 0.82);
   backdrop-filter: blur(3px);
   animation: st-fade 0.25s ease both;
 }
@@ -17,22 +17,20 @@
 }
 .st {
   position: relative;
-  width: min(100%, 560px);
+  width: min(100%, 620px);
   max-height: 94vh;
-  perspective: 1300px;
 }
 
-/* the neon edge across the top, like the glowing light bar in the show */
+/* the neon edge: a straight glowing bar along the top, inside the width of the panel */
 .st-light {
   position: absolute;
-  top: -10px;
-  right: -26px;
-  width: 78%;
-  height: 12px;
+  top: -3px;
+  left: 6%;
+  right: 6%;
+  height: 6px;
   border-radius: 3px;
-  background: linear-gradient(90deg, transparent, #2d8cff 25%, #bff4ff 80%, #ffffff);
-  box-shadow: 0 0 22px #2d8cff, 0 0 46px rgba(94, 231, 255, 0.7);
-  transform: rotate(-6deg);
+  background: linear-gradient(90deg, transparent, #2d8cff 18%, #bff4ff 50%, #2d8cff 82%, transparent);
+  box-shadow: 0 0 18px #2d8cff, 0 0 38px rgba(94, 231, 255, 0.65);
   z-index: 3;
   animation: st-light 3.2s ease-in-out infinite;
 }
@@ -47,7 +45,7 @@
   min-width: 0;
   max-height: 92vh;
   overflow-y: auto;
-  padding: 2.1rem 1.6rem 1.5rem;
+  padding: 2.3rem 1.8rem 1.6rem;
   border: 1px solid rgba(200, 238, 255, 0.8);
   background:
     linear-gradient(115deg, transparent 38%, rgba(94, 231, 255, 0.08) 39%, transparent 40%),
@@ -57,9 +55,6 @@
   box-shadow: 0 0 34px rgba(45, 140, 255, 0.55), inset 0 0 40px rgba(45, 140, 255, 0.14);
   color: #e8f8ff;
   text-shadow: 0 0 10px rgba(94, 231, 255, 0.55);
-  transform: rotateY(var(--ry, -14deg)) rotateX(var(--rx, 5deg));
-  transform-origin: 40% 50%;
-  transition: transform 0.2s ease-out;
   animation: st-boot 0.9s steps(1, end) both;
 }
 /* a quick flicker as the screen switches on */
@@ -86,13 +81,13 @@
 .st-head {
   display: flex;
   justify-content: center;
-  margin: -0.4rem 0 1rem;
+  margin: -0.4rem 0 1.1rem;
 }
 .st-head h2 {
   margin: 0;
-  padding: 0.35rem 3rem;
+  padding: 0.4rem 3.2rem;
   border: 1px solid rgba(200, 238, 255, 0.85);
-  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
   letter-spacing: 0.3em;
   color: #fff;
   text-shadow: 0 0 14px #5ee7ff;
@@ -105,28 +100,28 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 1.4rem;
-  margin-bottom: 1rem;
+  gap: 1.5rem;
+  margin-bottom: 1.1rem;
 }
 .st-level {
   display: grid;
   justify-items: center;
 }
 .st-level strong {
-  font-size: clamp(3.4rem, 12vw, 4.6rem);
+  font-size: clamp(3.8rem, 12vw, 5.2rem);
   line-height: 1;
   color: #fff;
   text-shadow: 0 0 22px #5ee7ff, 0 0 40px #2d8cff;
 }
 .st-level span {
   letter-spacing: 0.25em;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 .st-fields {
   margin: 0;
   display: grid;
-  gap: 0.35rem;
-  font-size: 0.95rem;
+  gap: 0.4rem;
+  font-size: 1.06rem;
 }
 .st-fields div {
   display: flex;
@@ -135,7 +130,7 @@
 .st-fields dt {
   margin: 0;
   color: #9fd6ef;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   letter-spacing: 0.08em;
 }
 .st-fields dd {
@@ -145,17 +140,17 @@
 }
 
 .st-box {
-  margin-bottom: 0.9rem;
-  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.1rem;
   border: 1px solid rgba(200, 238, 255, 0.7);
 }
 .st-bars {
   display: grid;
-  gap: 0.8rem;
+  gap: 0.9rem;
 }
 .st-ico {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.5rem;
+  height: 1.5rem;
   flex: none;
   fill: none;
   stroke: #e8f8ff;
@@ -166,15 +161,15 @@
 }
 .st-bar {
   display: grid;
-  grid-template-columns: 1.4rem 5.4rem minmax(0, 1fr) auto;
+  grid-template-columns: 1.55rem 6.2rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   letter-spacing: 0.08em;
 }
 .st-track {
-  height: 14px;
+  height: 16px;
   border: 2px solid #e8f8ff;
   border-radius: 999px;
   padding: 1px;
@@ -196,18 +191,18 @@
 }
 .st-bar small {
   color: #9fd6ef;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
 }
 .st-stats {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0.7rem 1.2rem;
+  gap: 0.8rem 1.3rem;
 }
 .st-stat {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.82rem;
+  gap: 0.55rem;
+  font-size: 0.93rem;
   letter-spacing: 0.06em;
 }
 .st-stat span {
@@ -215,7 +210,7 @@
 }
 .st-stat strong {
   margin-left: auto;
-  font-size: 1.05rem;
+  font-size: 1.18rem;
   color: #fff;
 }
 
@@ -225,29 +220,30 @@
 }
 .st-kicker {
   margin: 0 0 0.3rem;
-  font: 700 0.74rem monospace;
+  font: 700 0.84rem monospace;
   letter-spacing: 0.18em;
   color: #8ff0ff;
 }
 .st-done {
   margin: 0 0 0.6rem;
   color: #8ff0ff;
-  font-size: 0.85rem;
+  font-size: 0.96rem;
   font-weight: 700;
 }
 .st-mtitle {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: #fff;
 }
 .st-mgoal {
   margin: 0.15rem 0 0.4rem;
+  font-size: 1.06rem;
   color: #c4e6f7;
 }
 .st-mtarget {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.96rem;
   color: #8ff0ff;
 }
 .st-actions {
@@ -258,27 +254,38 @@
 
 @media (max-width: 640px) {
   .st-panel {
-    transform: none;
     padding-inline: 1rem;
   }
-  .st-light {
-    right: -10px;
+  .st-head h2 {
+    padding-inline: 2.4rem;
   }
   .st-bar {
-    grid-template-columns: 1.3rem 4.3rem minmax(0, 1fr) auto;
-    gap: 0.4rem;
+    grid-template-columns: 1.4rem 5rem minmax(0, 1fr) auto;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+  }
+  .st-bar small {
     font-size: 0.74rem;
   }
   .st-stats {
     grid-template-columns: minmax(0, 1fr);
   }
   .st-stat {
-    font-size: 0.78rem;
+    font-size: 0.86rem;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .st-panel {
-    transform: none;
+@media (max-width: 380px) {
+  .st-bar {
+    grid-template-columns: 1.3rem 4.4rem minmax(0, 1fr) auto;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+  .st-top {
+    gap: 1rem;
+  }
+  .st-fields {
+    font-size: 0.96rem;
   }
 }
 
@@ -292,4 +299,15 @@
 }
 .hub-stage.guide-ping .guide-arrow {
   animation-duration: 0.35s;
+}
+
+/* Short laptop screens: tighter spacing so the buttons stay in view without scrolling */
+@media (max-height: 820px) and (min-width: 641px) {
+  .st-panel { padding-block: 1.7rem 1.2rem; }
+  .st-head { margin-bottom: 0.7rem; }
+  .st-top { margin-bottom: 0.7rem; }
+  .st-level strong { font-size: 3.8rem; }
+  .st-box { margin-bottom: 0.65rem; padding: 0.7rem 1rem; }
+  .st-bars { gap: 0.6rem; }
+  .st-stats { gap: 0.55rem 1.2rem; }
 }
