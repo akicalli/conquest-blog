@@ -1,0 +1,213 @@
+/* Phone layer: loads after every other stylesheet and only changes what a phone needs.
+   Every rule starts with "html body" so it wins over the page stylesheets, whichever loads later.
+   1) tap targets of at least 44px  2) text of at least 12px  3) the Sanctuary chip
+   4) spacing  5) forms  6) short landscape screens. Nothing here changes a desktop or tablet layout. */
+
+/* "Phone" means a narrow screen, or a touch screen that is short (a phone on its side). */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  /* ---------- 1. Tap targets (44px, using invisible padding where the look must not change) ---------- */
+  html body .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  html body .hud-btn {
+    min-height: 44px;
+  }
+  html body .nav-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+  }
+  html body .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  html body .footer-links {
+    gap: 0.1rem 0.4rem;
+  }
+  html body .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.6rem;
+  }
+  html body button,
+  html body .btn {
+    min-height: 44px;
+  }
+  html body .link-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.6rem;
+  }
+  html body a.pg-chip {
+    min-height: 44px;
+    padding-inline: 0.9rem;
+  }
+  html body .pg-node {
+    width: 36px;
+    height: 36px;
+  }
+  html body .pg-node::before {
+    inset: -6px;
+  }
+  html body .pg-nodes-line {
+    left: 18px;
+    right: 18px;
+  }
+  /* nine chapter nodes share one phone width, so their hit area is tall (44px) and as wide as the gap allows */
+  html body .ch-node::before {
+    inset: -12px -3px;
+  }
+  html body .ch-top {
+    min-height: 44px;
+  }
+  html body .ch-chipbar-a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* ---------- 2. Text never smaller than 12px ---------- */
+  html body .pg-badge,
+  html body .ch-badge,
+  html body .pg-state,
+  html body .pg-skill-level,
+  html body .pg-mini,
+  html body .ch-mini,
+  html body .card-kicker,
+  html body .ch-bar-btn,
+  html body .ch-tip,
+  html body .pg-count {
+    font-size: 0.78rem;
+  }
+  html body .pg-best,
+  html body .pg-ring-core span,
+  html body .ch-hours-core span,
+  html body .ch-fin-core,
+  html body .pg-dl dt,
+  html body .pg-meta dt,
+  html body .ch-ojt-list dt,
+  html body .card-status,
+  html body .card-cue,
+  html body .card-meta,
+  html body .guide-tag,
+  html body .pg-field label,
+  html body .ch-rail-title {
+    font-size: 0.78rem;
+  }
+  html body[data-page="hub"] .hub .section .grid .card .card-meta {
+    font-size: 0.78rem;
+  }
+  html body .ch-bar-btn {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- 3. "Back to the Sanctuary" chip: a small round button that gets out of the way ---------- */
+  html body .return-chip {
+    left: 0.75rem;
+    bottom: 0.75rem;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0; /* the word "Sanctuary" stays in the page for screen readers */
+    transition: transform 0.25s, opacity 0.25s, bottom 0.25s, box-shadow 0.2s;
+  }
+  html body .return-chip span {
+    font-size: 1.1rem;
+  }
+  html body.m-down .return-chip,
+  html body.m-end .return-chip {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+  }
+
+  /* ---------- 4. Spacing ---------- */
+  html body .pg,
+  html body .ch {
+    padding-block: 1rem 2rem;
+  }
+  html body .pg > * + * {
+    margin-top: 1rem;
+  }
+  html body .pg-hero {
+    padding: 1.2rem 1rem;
+  }
+  html body .pg-panel,
+  html body .pg-glance {
+    padding: 1rem;
+  }
+  html body .pg-wm,
+  html body .ch-wm {
+    font-size: clamp(3.5rem, 18vw, 5.5rem);
+  }
+  html body .portrait-frame {
+    width: min(100%, 280px);
+  }
+  html body .pg-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* ---------- 5. Forms ---------- */
+  html body input,
+  html body textarea,
+  html body select {
+    font-size: 16px; /* 16px stops iPhones from zooming in on focus */
+  }
+  html body .pg-field input,
+  html body .pg-field textarea {
+    min-height: 48px;
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  html body .pg-field textarea {
+    min-height: 9rem;
+  }
+  html body .pg-form .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- 6. Short screens (a phone on its side): the header scrolls away instead of eating the view ---------- */
+@media (max-height: 480px) {
+  html body .site-header {
+    position: static;
+  }
+  html body .ch-chipbar {
+    top: -1px;
+  }
+  html body .ch-intro,
+  html body .ch-panel {
+    scroll-margin-top: 4.5rem;
+  }
+  html body .ch-sheet {
+    max-height: 85vh;
+  }
+  html body .ch-bar {
+    padding-block: 0.3rem;
+  }
+}
+
+/* Smallest phones (320px): drop the arrow glyphs in the chapter bar so "Sanctuary" fits */
+@media (max-width: 380px) {
+  html body .ch-bar-btn:not(.ch-bar-mid) > span {
+    display: none;
+  }
+  html body .ch-bar-btn {
+    padding-inline: 0.4rem;
+  }
+}

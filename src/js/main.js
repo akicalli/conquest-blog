@@ -5,11 +5,14 @@ import '../styles/components.css'
 import '../styles/hud.css'
 import '../styles/holo.css'
 import '../styles/hub-skin.css'
+import '../styles/mobile.css'
 import { renderLayout } from './layout.js'
 import { enhancePage } from './cards.js'
 import { playArrival } from './warp.js'
+import { initMobile } from './mobile.js'
 
 renderLayout()
+initMobile()
 
 playArrival() // soft light bloom when you arrive through a portal
 

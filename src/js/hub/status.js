@@ -7,6 +7,8 @@ import { gwa, ojt, stats } from '../../data/site.js'
 import { MISSIONS, progress } from '../guide.js'
 import { esc } from '../utils.js'
 
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 const svg = (d) => `<svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
 const ICON = {
   bolt: svg('<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>'),
@@ -83,6 +85,7 @@ export function openStatus({ target = null, completed = [], onAccept, onClose } 
   document.body.append(root)
   document.body.classList.add('modal-open')
   current = root
+  const panel = root.querySelector('.st-panel')
 
   function close(accepted) {
     document.removeEventListener('keydown', onKey, true)
@@ -117,6 +120,17 @@ export function openStatus({ target = null, completed = [], onAccept, onClose } 
     if (act === 'accept') close(true)
     else if (act === 'close' || e.target === root) close(false)
   })
+
+  // The panel leans a little toward the pointer (mouse only, not for reduced motion).
+  if (!reduced()) {
+    root.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return
+      const x = e.clientX / window.innerWidth - 0.5
+      const y = e.clientY / window.innerHeight - 0.5
+      panel.style.setProperty('--ry', `${(-14 + x * 8).toFixed(1)}deg`)
+      panel.style.setProperty('--rx', `${(5 - y * 8).toFixed(1)}deg`)
+    })
+  }
 
   document.addEventListener('keydown', onKey, true)
   root.querySelector('[data-act=accept]').focus({ preventScroll: true })

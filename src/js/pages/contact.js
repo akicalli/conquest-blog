@@ -79,7 +79,9 @@ export default function contact(main) {
     FIELDS.forEach((id) => setInvalid(id, missing.includes(id)))
     if (missing.length) {
       status.textContent = 'Please fill in your name, email and message.'
-      form.elements[missing[0]].focus()
+      const first = form.elements[missing[0]]
+      first.focus({ preventScroll: true })
+      first.scrollIntoView({ block: 'center' }) // keeps the field visible above a phone keyboard
       return
     }
 
